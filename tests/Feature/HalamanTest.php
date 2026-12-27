@@ -82,3 +82,8 @@ test('sitemap dan robots memakai APP_URL', function () {
     $this->get('/sitemap.xml')->assertOk()->assertSee('https://uji.test/jadwal/kota-malang')->assertSee('https://uji.test/imsakiyah/kota-malang');
     $this->get('/robots.txt')->assertOk()->assertSee('Sitemap: https://uji.test/sitemap.xml');
 });
+
+it('memakai https di semua alamat kalau APP_URL https, juga di belakang proxy', function () {
+    $this->get('http://uji.test/jadwal/kota-malang')->assertOk()->assertSee('rel="canonical" href="https://uji.test/jadwal/kota-malang"', false)->assertDontSee('http://uji.test', false);
+    $this->get('http://uji.test/sitemap.xml')->assertDontSee('http://uji.test', false);
+});

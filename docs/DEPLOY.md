@@ -42,8 +42,11 @@ Tanpa SSH: jalankan `php artisan key:generate --show` di komputer, tempel hasiln
 
 Folder `storage` dan `bootstrap/cache` harus bisa ditulis (izin 755 atau 775).
 
+Nyalakan SSL untuk subdomain, lalu aktifkan "Force HTTPS Redirect" di menu Domains cPanel.
+
 ## 4. Periksa
 
+- `http://salat.jatimmandiri.id` harus pindah sendiri ke `https://`.
 - Buka 3 kota dan cocokkan jamnya dengan situs Bimas Islam Kemenag.
 - `/komponen` harus 404, dan `/jadwal/kota-surabaya?suasana=siang` tidak mengubah langit.
 - `/.env` tidak boleh bisa dibuka.
