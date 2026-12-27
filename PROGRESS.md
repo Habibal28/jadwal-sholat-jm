@@ -17,12 +17,12 @@
 | QA 1.2 | Selesai, kecuali HP asli | `docs/laporan-qa-rilis-1.2.md` |
 | Release 1.2 | **Ditahan** | Memuat 1.1, jadi menunggu LPMQ. Paket unggah belum dibuat |
 | Rilis 1.3: tampilan baru dan statistik | Selesai di branch `rilis-1.3-tampilan` | `docs/laporan-qa-rilis-1.3.md`, gambar di `docs/desain/1.3/` |
-| Release 1.3 | **Menunggu pemilik** | `rilis/rilis-1.3.zip`, Alquran disembunyikan. Menunggu hosting, subdomain, dan persetujuan tayang |
+| Release 1.3 | **Menunggu pemilik** | `rilis/rilis-1.3.zip`, Alquran disembunyikan. Alamat `salat.jatimmandiri.id`. Menunggu hosting dan persetujuan tayang |
 
 ## Hal terbuka
 
 1. **Tanyakan ke LPMQ sebelum 1.1 tayang:** apakah situs web wajib bertanda tashih, dan bolehkah terjemahan Kemenag dipakai di situs beriklan. Daftar pertanyaan ada di `reports/Sumber data Alquran pengganti.md`.
-2. Hosting dan nama subdomain belum dipastikan.
+2. Subdomain: `salat.jatimmandiri.id` (dari pemilik, 28 Desember 2026). Hosting dan PHP 8.3 belum dipastikan.
 3. `KONTAK_EMAIL` kosong. Halaman Tentang sementara mengarahkan laporan ke situs Jatim Mandiri.
 4. Dua tanda di teks Arab (U+06D5 dan U+06D4) perlu dibandingkan dengan mushaf cetak. Lihat `docs/laporan-perbandingan-tanzil.md`.
 5. Ketentuan equran.id tidak mengatur penyimpanan lokal. Dari sana hanya diambil nama surah dan artinya.

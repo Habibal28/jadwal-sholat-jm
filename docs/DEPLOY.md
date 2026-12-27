@@ -24,7 +24,7 @@ Letakkan proyek **di luar** `public_html`, lalu arahkan *Document Root* subdomai
 Salin `.env.server.example` menjadi `.env`, lalu isi:
 
 ```text
-APP_URL=https://alamat-subdomain
+APP_URL=https://salat.jatimmandiri.id
 STATISTIK_SANDI=kata sandi buatanmu sendiri
 KONTAK_EMAIL=alamat email untuk laporan kesalahan
 ```
