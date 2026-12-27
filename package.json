@@ -11,6 +11,7 @@
     "devDependencies": {
         "@alpinejs/csp": "^3.17.6",
         "@fontsource-variable/albert-sans": "^6.0.0",
+        "@fontsource/marcellus": "^6.0.0",
         "@fontsource/scheherazade-new": "^6.0.0",
         "@tailwindcss/vite": "^4.0.0",
         "laravel-vite-plugin": "^3.1",

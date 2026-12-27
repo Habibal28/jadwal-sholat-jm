@@ -136,7 +136,10 @@ class HalamanController
 
     public function sitemap()
     {
-        $url = [url('/imsakiyah'), url('/quran'), url('/tentang'), ...array_map(fn ($n) => url("/quran/$n"), range(1, 114))];
+        $url = [url('/imsakiyah'), url('/tentang')];
+        if (config('quran.aktif')) {
+            array_push($url, url('/quran'), ...array_map(fn ($n) => url("/quran/$n"), range(1, 114)));
+        }
         foreach (array_keys($this->jadwal->semuaKota()) as $slug) {
             array_push($url, url("/jadwal/$slug"), url("/imsakiyah/$slug"));
         }

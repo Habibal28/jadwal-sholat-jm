@@ -28,6 +28,8 @@ APP_ENV=production
 APP_DEBUG=false
 APP_URL=https://alamat-subdomain
 KONTAK_EMAIL=alamat email untuk laporan kesalahan
+STATISTIK_SANDI=kata sandi buatanmu sendiri
+ALQURAN=false sampai LPMQ menjawab, setelah itu true
 ```
 
 Dengan SSH atau Terminal cPanel:
@@ -54,6 +56,12 @@ Untuk mematikannya, tulis `QURAN_TERJEMAHAN=false` di `.env` server, lalu jalank
 ## Mode offline
 
 Hanya aktif lewat HTTPS. Kalau bermasalah, tulis `PWA=false` di `.env`, lalu `php artisan optimize`. Mode offline akan tercabut saat pengunjung membuka situs lagi. Jangan sekadar menghapus berkasnya.
+
+## Statistik
+
+Buka `/statistik`, isi nama pengguna apa saja dan kata sandi dari `STATISTIK_SANDI`. Datanya ada di `storage/app/statistik`, satu berkas per hari. **Jangan menimpa atau menghapus folder itu saat unggah ulang**, dan salin sesekali sebagai cadangan.
+
+Coba kata sandi yang salah setelah tayang. Kalau kata sandi yang benar ditolak terus, hosting tidak meneruskan header `Authorization` ke PHP.
 
 ## Memperbarui
 

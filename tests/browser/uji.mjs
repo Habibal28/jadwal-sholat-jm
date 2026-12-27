@@ -253,6 +253,72 @@ tambah('alquran: font Arab dari situs sendiri terpakai', {}, async (hal) => {
     if (GAMBAR) await hal.screenshot({ path: `${GAMBAR}/fatihah-hp.png`, fullPage: true });
 });
 /** Perantara ke server uji yang bisa diputus, supaya service worker mengalami jaringan mati sungguhan. */
+/** Uji statistik: Chrome uji mengaku robot, jadi tandanya dilepas. Laporan ditangkap di halaman, tidak sampai ke server. */
+const statistik = (nama, opsi, isi) => tambah(`statistik: ${nama}`, { wib: '2026-12-28T10:00:00', ...opsi }, async (hal, k) => {
+    const laporan = [];
+    await k.exposeFunction('catatUji', (t) => { laporan.push(JSON.parse(t)); });
+    await k.addInitScript(() => {
+        Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false });
+        navigator.sendBeacon = (_, b) => { b.text().then((t) => window.catatUji(t)); return true; };
+    });
+    const sembunyi = () => hal.evaluate(async () => {
+        Object.defineProperty(document, 'hidden', { get: () => true, configurable: true });
+        document.dispatchEvent(new Event('visibilitychange'));
+        delete document.hidden;
+        await Promise.resolve();
+    });
+    const sampaiLapor = async (n) => { for (let i = 0; i < 50 && laporan.length < n; i++) await new Promise((r) => setTimeout(r, 50)); };
+    await isi(hal, laporan, sembunyi, sampaiLapor);
+});
+statistik('membaca pelan dihitung pembaca, sekali per hari', {}, async (hal, laporan, sembunyi, sampaiLapor) => {
+    await hal.goto('/quran/112');
+    for (const n of [1, 2, 3, 4]) { // HP hanya memuat dua ayat sekaligus, jadi pembaca menggulir
+        await hal.locator(`#ayat-${n}`).evaluate((a) => a.scrollIntoView({ block: 'center', behavior: 'instant' }));
+        await hal.waitForTimeout(150);
+        await hal.clock.runFor(5000);
+    }
+    await sembunyi();
+    await sampaiLapor(2);
+    assert.deepEqual({ j: laporan[0].j, h: laporan[0].h, b: laporan[0].b, l: laporan[0].l }, { j: 'k', h: '/quran/112', b: 1, l: 1 });
+    assert.equal(laporan[1].m, 1);
+    assert.equal(laporan[1].p, 1);
+    assert.ok(laporan[1].a >= 3 && laporan[1].d >= 18 && laporan[1].d <= 24, JSON.stringify(laporan[1]));
+    await hal.reload();
+    await sampaiLapor(3);
+    assert.equal(laporan.at(-1).b, 0);
+});
+statistik('menggulir cepat bukan membaca', {}, async (hal, laporan, sembunyi, sampaiLapor) => {
+    await hal.goto('/quran/2');
+    for (let i = 0; i < 20; i++) { await hal.mouse.wheel(0, 1500); await hal.waitForTimeout(60); await hal.clock.runFor(300); }
+    await sembunyi();
+    await sampaiLapor(2);
+    assert.ok(laporan.length >= 2, 'laporan lama dibuka terkirim');
+    assert.equal(laporan[1].m, 0);
+    // Ayat pertama boleh terhitung, karena sempat diam di layar selama halaman dimuat.
+    assert.ok(laporan[1].a <= 1 && laporan[1].d >= 6, JSON.stringify(laporan[1]));
+});
+statistik('layar ditinggal berhenti dihitung setelah semenit', {}, async (hal, laporan, sembunyi, sampaiLapor) => {
+    await hal.goto('/quran/2');
+    await hal.waitForTimeout(200);
+    await hal.clock.runFor(300000);
+    await sembunyi();
+    await sampaiLapor(2);
+    assert.ok(laporan[1].d >= 55 && laporan[1].d <= 65, JSON.stringify(laporan[1]));
+});
+statistik('ganti kota dihitung halaman baru', {}, async (hal, laporan, _, sampaiLapor) => {
+    await hal.goto('/jadwal/kota-surabaya');
+    await tunggu(hal, 'Zuhur');
+    await hal.evaluate(() => window.dispatchEvent(new CustomEvent('ganti-kota', { detail: { slug: 'kota-malang', nama: 'Kota Malang' } })));
+    await sampaiLapor(2);
+    assert.deepEqual(laporan.filter((l) => l.j === 'k').map((l) => [l.h, l.b]), [['/jadwal/kota-surabaya', 1], ['/jadwal/kota-malang', 0]]);
+});
+statistik('perangkat pemilik tidak dihitung', {}, async (hal, laporan) => {
+    await hal.addInitScript(() => localStorage.setItem('tanpa-statistik', '1'));
+    await hal.goto('/quran/112');
+    await hal.waitForTimeout(500);
+    assert.deepEqual(laporan, []);
+});
+
 async function perantara() {
     const tuju = new URL(URL_DASAR);
     const keadaan = { putus: false, macet: false, rilis: '', mati: false };

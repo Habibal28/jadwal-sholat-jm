@@ -1,7 +1,8 @@
 import Alpine from '@alpinejs/csp';
-import { hitung, panjang, pendek, pesanWhatsApp, tanggalWib, besokDari, titik, LETAK } from './waktu.js';
+import { hitung, letakMatahari, panjang, pendek, pesanWhatsApp, tanggalWib, besokDari, titik, LETAK } from './waktu.js';
 
 import './quran-halaman.js';
+import './statistik.js';
 import { berkasKota, daftarkan, simpanLuring } from './luring.js';
 
 const awal = JSON.parse(document.getElementById('awal')?.textContent ?? '{}');
@@ -82,7 +83,10 @@ Alpine.data('jadwal', () => ({
             return { nama, jam: w ? titik(w[LETAK[h.berikut.indeks]]) : '–' };
         });
         const html = document.documentElement;
-        if (h.suasana && !(html.hasAttribute('data-uji') && location.search.includes('suasana='))) html.dataset.suasana = h.suasana;
+        if (h.suasana && !(html.hasAttribute('data-uji') && location.search.includes('suasana='))) {
+            html.dataset.suasana = h.suasana;
+            html.style.setProperty('--t', letakMatahari(this.hari[this.slug][tanggal], tanggal, kini));
+        }
         if (lama && h.berikut && lama !== h.berikut.nama) this.pengumuman = `Berikutnya ${h.berikut.nama} pukul ${titik(h.berikut.jam)}`;
         // Tepat saat menit berganti.
         this.jeda = setTimeout(() => this.segarkan(), 60000 - (kini % 60000) + 20);

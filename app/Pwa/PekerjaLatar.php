@@ -12,9 +12,10 @@ class PekerjaLatar
         }
         $skrip = file_get_contents(resource_path('js/sw.js'));
         $aset = [...self::asetVite(), '/ikon.svg', '/ikon/192.png', '/manifest.webmanifest'];
-        $versi = substr(hash('sha256', implode('|', [$skrip, ...$aset, json_encode(config('quran.terjemahan')), config('quran.versi_arti')])), 0, 12);
+        $halaman = config('quran.aktif') ? ['/luring', '/', '/quran'] : ['/luring', '/'];
+        $versi = substr(hash('sha256', implode('|', [$skrip, ...$aset, ...$halaman, json_encode(config('quran.terjemahan')), config('quran.versi_arti')])), 0, 12);
 
-        return strtr($skrip, ['__VERSI__' => $versi, '__ASET__' => json_encode($aset, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)]);
+        return strtr($skrip, ['__VERSI__' => $versi, '__HALAMAN__' => json_encode($halaman, JSON_UNESCAPED_SLASHES), '__ASET__' => json_encode($aset, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)]);
     }
 
     /** @return list<string> */

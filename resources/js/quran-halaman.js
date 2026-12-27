@@ -67,7 +67,7 @@ Alpine.data('kendaliBaca', () => ({
     init() {
         const lama = Number(ambil('huruf'));
         this.ukuran = UKURAN.includes(lama) ? lama : matchMedia('(width >= 48rem)').matches ? 34 : 31;
-        const isi = document.getElementById('isi');
+        const isi = document.getElementById('bacaan');
         const p = bacaPenanda(ambil('terakhir'));
         if (p && p.surah === Number(isi.dataset.surah)) this.tampilkanTanda(isi, p.ayat);
         isi.addEventListener('click', (e) => {

@@ -1,6 +1,6 @@
-@props(['aktif' => null, 'posisi' => 'bawah', 'imsakiyah' => null])
+@props(['aktif' => null, 'posisi' => 'bawah'])
 <nav aria-label="Menu utama" {{ $attributes->class(['menu-bawah' => $posisi === 'bawah', 'menu-atas' => $posisi === 'atas']) }}>
-<a href="{{ route('beranda') }}" @if($aktif === 'jadwal') aria-current="page" @endif>Jadwal</a>
-<a href="{{ route('quran') }}" @if($aktif === 'quran') aria-current="page" @endif>Alquran</a>
-<a href="{{ route('imsakiyah') }}" @if($aktif === 'imsakiyah') aria-current="page" @endif>Imsakiyah</a>
+@foreach(array_filter(['jadwal' => ['beranda', 'Jadwal'], 'quran' => config('quran.aktif') ? ['quran', 'Alquran'] : null, 'imsakiyah' => ['imsakiyah', 'Imsakiyah']]) as $k => [$rute, $teks])
+<a href="{{ route($rute) }}" @if($aktif === $k) aria-current="page" @endif>@if($posisi === 'bawah')<x-ikon :nama="$k" />@endif{{ $teks }}</a>
+@endforeach
 </nav>

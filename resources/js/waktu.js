@@ -41,6 +41,13 @@ export function suasana(waktu, tanggal, ms) {
     return ms < magrib ? 'sore' : 'petang';
 }
 
+/** Letak matahari di busur: 0 saat Terbit, 1 saat Magrib. */
+export function letakMatahari(waktu, tanggal, ms) {
+    const terbit = saat(tanggal, waktu[2]);
+    const t = (ms - terbit) / (saat(tanggal, waktu[6]) - terbit);
+    return Math.round(Math.min(1, Math.max(0, t)) * 1000) / 1000;
+}
+
 /** hari: { 'YYYY-MM-DD': [imsak, subuh, terbit, dhuha, zuhur, asar, magrib, isya] } */
 export function hitung(hari, ms) {
     const tanggal = tanggalWib(ms);

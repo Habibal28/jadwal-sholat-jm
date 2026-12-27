@@ -24,6 +24,7 @@
 @if($awal)<script type="application/json" id="awal">{!! json_encode($awal, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) !!}</script>@endif
 <script>{!! \App\Jadwal\SkripAwal::isi() !!}</script>
 @if($font)<link rel="preload" href="{{ $font }}" as="font" type="font/woff2" crossorigin>@endif
+<link rel="preload" href="{{ Vite::asset('node_modules/@fontsource/marcellus/files/marcellus-latin-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
 @if($arab)<link rel="preload" href="{{ Vite::asset('node_modules/@fontsource/scheherazade-new/files/scheherazade-new-arabic-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>@endif
 @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>

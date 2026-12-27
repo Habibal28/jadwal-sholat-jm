@@ -17,5 +17,7 @@
     var coba = e.hasAttribute('data-uji') && new URLSearchParams(location.search).get('suasana');
     if (!w) return coba && e.setAttribute('data-suasana', coba);
     var p = w[2].split(':'), pagi = ('0' + (+p[0] + 1)).slice(-2) + ':' + p[1];
+    var m = function (x) { x = x.split(':'); return x[0] * 60 + +x[1]; };
+    if (!coba) e.style.setProperty('--t', Math.min(1, Math.max(0, (m(j) - m(w[2])) / (m(w[6]) - m(w[2])))).toFixed(3));
     e.setAttribute('data-suasana', coba || (j < w[1] || j >= w[7] ? 'malam' : j < w[2] ? 'fajar' : j < pagi ? 'terbit' : j < w[5] ? 'siang' : j < w[6] ? 'sore' : 'petang'));
 })(document);

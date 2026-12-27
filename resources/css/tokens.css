@@ -16,6 +16,12 @@
   --kuning-muda: #FBEFCB; /* pita perkiraan */
   --kuning-teks: #3A2A08;
 
+  --emas: #D9B65F;        /* garis dan hiasan di atas navy */
+  --emas-muda: #F6E3B0;   /* teks di atas navy */
+  --emas-tua: #7D5A12;    /* teks di atas putih dan kertas */
+  --kertas: #FCFAF4;      /* halaman Alquran */
+
+  --font-judul: "Marcellus", Georgia, serif;
   --font-ui: "Albert Sans", system-ui, sans-serif;
   --font-arab: "Scheherazade New", serif;
 
@@ -32,13 +38,17 @@
 [data-suasana="petang"] { --l1:#151A45; --l2:#3A2C63; --l3:#7C3B66; --l4:#C45F5B; --tinta:#FFFFFF; --laut:#10163A; --jembatan:#0A0F2B; }
 
 /* Suasana bawaan sebelum skrip berjalan, atau tanpa JavaScript. */
-:where(:root) { --tinta-balik: #10183A; --l1:#1A2456; --l2:#4B3E78; --l3:#B4576A; --l4:#F09A62; --tinta:#FFFFFF; --laut:#141C46; --jembatan:#10183A; --matahari:#FFE2A8; --ada-matahari: 1; --pantulan: 1; --letak-hp: translate(272px, 284px) scale(32); --letak-laptop: translate(900px, 372px) scale(62); }
+:where(:root) { --tinta-balik: #10183A; --l1:#1A2456; --l2:#4B3E78; --l3:#B4576A; --l4:#F09A62; --tinta:#FFFFFF; --laut:#141C46; --jembatan:#10183A; --matahari:#FFE2A8; --ada-matahari: 1; --pantulan: 1; --t: .93; }
 
 /* Benda langit. Letaknya dari docs/desain. */
-[data-suasana] { --ada-matahari: 0; --pantulan: 0; --letak-hp: translate(272px, 340px) scale(28); --letak-laptop: translate(900px, 480px) scale(54); }
+[data-suasana] { --ada-matahari: 0; --pantulan: 0; --t: 1; }
 [data-suasana="malam"]  { --bulan: 1; --bintang: 1; }
 [data-suasana="fajar"]  { --bintang: .45; }
-[data-suasana="terbit"] { --tinta-balik: #FFFFFF; --ada-matahari: 1; --pantulan: 1; --letak-hp: translate(272px, 296px) scale(28); --letak-laptop: translate(900px, 398px) scale(54); }
-[data-suasana="siang"]  { --tinta-balik: #FFFFFF; --ada-matahari: 1; --awan: 1; --letak-hp: translate(316px, 150px) scale(25); --letak-laptop: translate(1130px, 172px) scale(46); }
-[data-suasana="sore"]   { --ada-matahari: 1; --pantulan: 1; --letak-hp: translate(272px, 284px) scale(32); --letak-laptop: translate(900px, 372px) scale(62); }
+[data-suasana="terbit"] { --tinta-balik: #FFFFFF; --ada-matahari: 1; --pantulan: 1; --t: .05; }
+[data-suasana="siang"]  { --tinta-balik: #FFFFFF; --ada-matahari: 1; --awan: 1; --t: .55; }
+[data-suasana="sore"]   { --ada-matahari: 1; --pantulan: 1; --t: .93; }
 [data-suasana="petang"] { --bintang: .6; }
+
+/* Matahari berjalan di busur dari Terbit (0) sampai Magrib (1). Nilai --t yang tepat dipasang skrip dari jadwal kota. */
+.langit-hp { --letak: translate(calc(36px + 318px * var(--t)), calc(318px - 112px * sin(180deg * var(--t)))) scale(21); }
+.langit-laptop { --letak: translate(calc(620px + 620px * var(--t)), calc(424px - 300px * sin(180deg * var(--t)))) scale(42); }

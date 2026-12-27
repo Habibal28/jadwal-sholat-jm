@@ -1,2 +1,2 @@
-@props(['judul'])
-<header class="gelap bg-navy text-white"><div class="wadah flex items-center justify-between py-4.5 md:py-6"><h1 class="text-2xl/7 font-bold tracking-[-.02em] md:text-[30px]/9">{{ $judul }}</h1><x-menu posisi="atas" /></div></header>
+@props(['judul', 'aktif' => null])
+<header class="gelap panel"><div class="wadah flex items-center justify-between py-7 md:py-10"><h1 class="judul text-[32px]/9 md:text-[46px]/13">{{ $judul }}</h1><x-menu posisi="atas" :aktif="$aktif" /></div></header>

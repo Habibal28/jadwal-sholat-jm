@@ -16,6 +16,8 @@
 | D8. PWA | Selesai di branch `rilis-1.2-pwa` | uji `pwa:` di `tests/browser/uji.mjs` |
 | QA 1.2 | Selesai, kecuali HP asli | `docs/laporan-qa-rilis-1.2.md` |
 | Release 1.2 | **Ditahan** | Memuat 1.1, jadi menunggu LPMQ. Paket unggah belum dibuat |
+| Rilis 1.3: tampilan baru dan statistik | Selesai di branch `rilis-1.3-tampilan` | `docs/laporan-qa-rilis-1.3.md`, gambar di `docs/desain/1.3/` |
+| Release 1.3 | **Belum** | Bisa tayang tanpa Alquran dengan `ALQURAN=false` |
 
 ## Hal terbuka
 
@@ -24,10 +26,14 @@
 3. `KONTAK_EMAIL` kosong. Halaman Tentang sementara mengarahkan laporan ke situs Jatim Mandiri.
 4. Dua tanda di teks Arab (U+06D5 dan U+06D4) perlu dibandingkan dengan mushaf cetak. Lihat `docs/laporan-perbandingan-tanzil.md`.
 5. Ketentuan equran.id tidak mengatur penyimpanan lokal. Dari sana hanya diambil nama surah dan artinya.
-6. Accessibility `/quran` 96 di Lighthouse, batasnya 100. Penyebabnya ada di laporan QA 1.1.
+6. `STATISTIK_SANDI` perlu diisi pemilik di `.env` server.
 
 ## Keputusan teknis
 
+- **Tampilan 1.3 mengganti sebagian desain tahap 4 atas permintaan pemilik**, 28 Desember 2026. Tambahannya: aksen emas, font judul Marcellus, motif bintang delapan, gunung, dan matahari yang bergerak sesuai jadwal kota. Token tetap di `resources/css/tokens.css`.
+- **Statistik dibuat sendiri**, bukan Google Analytics. Pihak ketiga dilarang di proyek ini, dan alat umum tidak bisa membedakan ayat yang dibaca dari yang digulir.
+- **Data statistik berupa berkas harian** di `storage/app/statistik`, karena proyek ini tanpa database.
+- **`ALQURAN=false` menyembunyikan seluruh bagian Alquran**, supaya tampilan baru tidak ikut tertahan LPMQ.
 - **Service worker ditulis sendiri**, tanpa Workbox. Disajikan Laravel di `/sw.js`, supaya versinya ikut berubah saat aset atau saklar terjemahan berubah.
 - **Branch 1.2 dibuat dari 1.1**, karena P2 menyimpan surah. Kalau 1.1 lama tertahan, mode offline untuk jadwal saja bisa dipisah ke 1.0.
 - **`PWA=false` ditambahkan** sebagai saklar darurat. Menghapus `/sw.js` dari server tidak mencabutnya dari HP pengunjung.

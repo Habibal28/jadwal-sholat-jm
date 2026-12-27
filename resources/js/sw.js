@@ -29,7 +29,7 @@ async function ambilDanSimpan(url) {
 
 self.addEventListener('install', (e) => e.waitUntil((async () => {
     const cache = await caches.open(simpanan);
-    await cache.addAll([...ASET, LURING, '/', '/quran'].map((u) => new Request(u, { cache: 'no-cache' })));
+    await cache.addAll([...ASET, ...__HALAMAN__].map((u) => new Request(u, { cache: 'no-cache' })));
     // Halaman yang pernah dibuka diambil ulang, supaya tetap ada setelah rilis baru.
     for (const nama of await caches.keys()) {
         if (!nama.startsWith(AWALAN) || nama === simpanan) continue;

@@ -1,6 +1,9 @@
 <?php
 
 return [
+    // Selama false, semua bagian Alquran tersembunyi. Nyalakan setelah LPMQ menjawab.
+    'aktif' => (bool) env('ALQURAN', false),
+
     // Saklar terjemahan (PRD Q9). Kalau false, arti tidak tampil dan tidak bisa diambil dari mana pun.
     'terjemahan' => (bool) env('QURAN_TERJEMAHAN', true),
 
