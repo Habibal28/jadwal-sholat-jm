@@ -21,16 +21,15 @@ Letakkan proyek **di luar** `public_html`, lalu arahkan *Document Root* subdomai
 
 ## 3. Atur di server
 
-Buat `.env` dari `.env.example`, lalu ubah:
+Salin `.env.server.example` menjadi `.env`, lalu isi:
 
 ```text
-APP_ENV=production
-APP_DEBUG=false
 APP_URL=https://alamat-subdomain
-KONTAK_EMAIL=alamat email untuk laporan kesalahan
 STATISTIK_SANDI=kata sandi buatanmu sendiri
-ALQURAN=false sampai LPMQ menjawab, setelah itu true
+KONTAK_EMAIL=alamat email untuk laporan kesalahan
 ```
+
+Biarkan `ALQURAN=false` sampai LPMQ menjawab. Jangan memakai `.env.example`, karena isinya untuk komputer lokal: pesan galat dan halaman statistik akan terbuka untuk umum.
 
 Dengan SSH atau Terminal cPanel:
 
@@ -48,6 +47,8 @@ Folder `storage` dan `bootstrap/cache` harus bisa ditulis (izin 755 atau 775).
 - Buka 3 kota dan cocokkan jamnya dengan situs Bimas Islam Kemenag.
 - `/komponen` harus 404, dan `/jadwal/kota-surabaya?suasana=siang` tidak mengubah langit.
 - `/.env` tidak boleh bisa dibuka.
+- `/quran` harus 404 selama Alquran disembunyikan.
+- `/statistik` harus meminta kata sandi.
 
 ## Terjemahan Alquran
 
