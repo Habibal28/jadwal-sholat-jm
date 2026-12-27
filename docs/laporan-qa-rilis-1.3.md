@@ -6,7 +6,7 @@
 
 | Pemeriksaan | Hasil |
 |---|---|
-| `php artisan test` | 99 lulus |
+| `php artisan test` | 111 lulus, termasuk uji situs dengan `ALQURAN=false` |
 | `npm test` | 20 lulus |
 | `npm run test:browser`, versi produksi | 50 lulus |
 | JavaScript / CSS, gzip | 28,4 KB / 8,7 KB (batas 35 / 20) |

@@ -14,7 +14,7 @@ test('service worker tidak di-cache dan semua asetnya ada', function () {
     $aset = berkasAset($r->getContent());
     expect(count($aset))->toBeGreaterThanOrEqual(7);
     foreach ($aset as $a) {
-        expect(is_file(public_path($a)))->toBeTrue($a);
+        expect(is_file(public_path($a)) || $this->get($a)->isOk())->toBeTrue($a);
     }
 });
 
@@ -31,7 +31,7 @@ test('PWA=false mencabut service worker', function () {
 });
 
 test('manifest sah dan ukuran ikonnya benar', function () {
-    $m = json_decode(file_get_contents(public_path('manifest.webmanifest')), true, flags: JSON_THROW_ON_ERROR);
+    $m = json_decode($this->get('/manifest.webmanifest')->assertOk()->getContent(), true, flags: JSON_THROW_ON_ERROR);
     expect($m['start_url'])->toBe('/')->and($m['display'])->toBe('standalone');
     foreach ($m['icons'] as $i) {
         [$l, $t] = getimagesize(public_path($i['src']));

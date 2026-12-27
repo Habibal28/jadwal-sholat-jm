@@ -124,6 +124,18 @@ class HalamanController
         return view('halaman.luring');
     }
 
+    public function manifes()
+    {
+        $m = json_decode(file_get_contents(resource_path('data/manifest.json')), true, flags: JSON_THROW_ON_ERROR);
+        if (! config('quran.aktif')) {
+            $m['name'] = 'Jadwal Salat Jawa Timur';
+            $m['description'] = 'Jadwal salat dan imsakiyah untuk 38 kabupaten dan kota di Jawa Timur.';
+            $m['shortcuts'] = array_values(array_filter($m['shortcuts'], fn ($p) => $p['url'] !== '/quran'));
+        }
+
+        return response()->json($m, 200, ['Content-Type' => 'application/manifest+json'], JSON_UNESCAPED_SLASHES);
+    }
+
     public function pekerjaLatar()
     {
         return response(PekerjaLatar::isi(), 200, ['Content-Type' => 'text/javascript; charset=utf-8', 'Cache-Control' => 'no-cache']);

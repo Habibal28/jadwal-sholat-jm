@@ -22,6 +22,7 @@ Route::controller(HalamanController::class)->group(function () {
             Route::get('/quran/{surah}/{ayat}.json', 'ayat')->where(['surah' => '[1-9]\d{0,2}', 'ayat' => '[1-9]\d{0,2}']);
         });
         Route::get('/luring', 'luring');
+        Route::get('/manifest.webmanifest', 'manifes');
         Route::get('/tentang', 'tentang')->name('tentang');
         Route::get('/sitemap.xml', 'sitemap');
         Route::get('/robots.txt', 'robots');
