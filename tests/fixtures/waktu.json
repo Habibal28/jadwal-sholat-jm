@@ -1,0 +1,300 @@
+{
+    "hari": {
+        "2026-12-28": [
+            "03:41",
+            "03:51",
+            "05:11",
+            "05:40",
+            "11:34",
+            "15:00",
+            "17:50",
+            "19:06"
+        ],
+        "2026-12-29": [
+            "03:41",
+            "03:51",
+            "05:11",
+            "05:40",
+            "11:34",
+            "15:01",
+            "17:51",
+            "19:07"
+        ],
+        "2026-12-31": [
+            "03:42",
+            "03:52",
+            "05:12",
+            "05:41",
+            "11:35",
+            "15:02",
+            "17:52",
+            "19:07"
+        ],
+        "2027-01-01": [
+            "03:43",
+            "03:53",
+            "05:13",
+            "05:42",
+            "11:36",
+            "15:02",
+            "17:52",
+            "19:08"
+        ],
+        "2027-01-31": [
+            "04:00",
+            "04:10",
+            "05:26",
+            "05:55",
+            "11:46",
+            "15:05",
+            "17:58",
+            "19:11"
+        ],
+        "2027-02-01": [
+            "04:00",
+            "04:10",
+            "05:27",
+            "05:55",
+            "11:46",
+            "15:05",
+            "17:58",
+            "19:11"
+        ],
+        "2027-12-31": [
+            "03:42",
+            "03:52",
+            "05:12",
+            "05:41",
+            "11:35",
+            "15:01",
+            "17:51",
+            "19:07"
+        ]
+    },
+    "kasus": [
+        {
+            "wib": "2026-12-28 03:50:00",
+            "nama": "Subuh",
+            "jam": "03:51",
+            "sisa": "1 menit lagi",
+            "suasana": "malam",
+            "tanggal": "2026-12-28"
+        },
+        {
+            "wib": "2026-12-28 03:50:01",
+            "nama": "Subuh",
+            "jam": "03:51",
+            "sisa": "kurang dari 1 menit lagi",
+            "suasana": "malam",
+            "tanggal": "2026-12-28"
+        },
+        {
+            "wib": "2026-12-28 03:51:00",
+            "nama": "Terbit",
+            "jam": "05:11",
+            "sisa": "1 jam 20 menit lagi",
+            "suasana": "fajar",
+            "tanggal": "2026-12-28"
+        },
+        {
+            "wib": "2026-12-28 03:52:00",
+            "nama": "Terbit",
+            "jam": "05:11",
+            "sisa": "1 jam 19 menit lagi",
+            "suasana": "fajar",
+            "tanggal": "2026-12-28"
+        },
+        {
+            "wib": "2026-12-28 05:10:00",
+            "nama": "Terbit",
+            "jam": "05:11",
+            "sisa": "1 menit lagi",
+            "suasana": "fajar",
+            "tanggal": "2026-12-28"
+        },
+        {
+            "wib": "2026-12-28 05:11:00",
+            "nama": "Zuhur",
+            "jam": "11:34",
+            "sisa": "6 jam 23 menit lagi",
+            "suasana": "terbit",
+            "tanggal": "2026-12-28"
+        },
+        {
+            "wib": "2026-12-28 05:12:00",
+            "nama": "Zuhur",
+            "jam": "11:34",
+            "sisa": "6 jam 22 menit lagi",
+            "suasana": "terbit",
+            "tanggal": "2026-12-28"
+        },
+        {
+            "wib": "2026-12-28 06:10:59",
+            "nama": "Zuhur",
+            "jam": "11:34",
+            "sisa": "5 jam 24 menit lagi",
+            "suasana": "terbit",
+            "tanggal": "2026-12-28"
+        },
+        {
+            "wib": "2026-12-28 06:11:00",
+            "nama": "Zuhur",
+            "jam": "11:34",
+            "sisa": "5 jam 23 menit lagi",
+            "suasana": "siang",
+            "tanggal": "2026-12-28"
+        },
+        {
+            "wib": "2026-12-28 11:33:00",
+            "nama": "Zuhur",
+            "jam": "11:34",
+            "sisa": "1 menit lagi",
+            "suasana": "siang",
+            "tanggal": "2026-12-28"
+        },
+        {
+            "wib": "2026-12-28 11:34:00",
+            "nama": "Asar",
+            "jam": "15:00",
+            "sisa": "3 jam 26 menit lagi",
+            "suasana": "siang",
+            "tanggal": "2026-12-28"
+        },
+        {
+            "wib": "2026-12-28 11:35:00",
+            "nama": "Asar",
+            "jam": "15:00",
+            "sisa": "3 jam 25 menit lagi",
+            "suasana": "siang",
+            "tanggal": "2026-12-28"
+        },
+        {
+            "wib": "2026-12-28 14:00:00",
+            "nama": "Asar",
+            "jam": "15:00",
+            "sisa": "1 jam lagi",
+            "suasana": "siang",
+            "tanggal": "2026-12-28"
+        },
+        {
+            "wib": "2026-12-28 14:59:00",
+            "nama": "Asar",
+            "jam": "15:00",
+            "sisa": "1 menit lagi",
+            "suasana": "siang",
+            "tanggal": "2026-12-28"
+        },
+        {
+            "wib": "2026-12-28 15:00:00",
+            "nama": "Magrib",
+            "jam": "17:50",
+            "sisa": "2 jam 50 menit lagi",
+            "suasana": "sore",
+            "tanggal": "2026-12-28"
+        },
+        {
+            "wib": "2026-12-28 15:01:00",
+            "nama": "Magrib",
+            "jam": "17:50",
+            "sisa": "2 jam 49 menit lagi",
+            "suasana": "sore",
+            "tanggal": "2026-12-28"
+        },
+        {
+            "wib": "2026-12-28 16:37:30",
+            "nama": "Magrib",
+            "jam": "17:50",
+            "sisa": "1 jam 13 menit lagi",
+            "suasana": "sore",
+            "tanggal": "2026-12-28"
+        },
+        {
+            "wib": "2026-12-28 17:49:00",
+            "nama": "Magrib",
+            "jam": "17:50",
+            "sisa": "1 menit lagi",
+            "suasana": "sore",
+            "tanggal": "2026-12-28"
+        },
+        {
+            "wib": "2026-12-28 17:50:00",
+            "nama": "Isya",
+            "jam": "19:06",
+            "sisa": "1 jam 16 menit lagi",
+            "suasana": "petang",
+            "tanggal": "2026-12-28"
+        },
+        {
+            "wib": "2026-12-28 17:51:00",
+            "nama": "Isya",
+            "jam": "19:06",
+            "sisa": "1 jam 15 menit lagi",
+            "suasana": "petang",
+            "tanggal": "2026-12-28"
+        },
+        {
+            "wib": "2026-12-28 19:05:00",
+            "nama": "Isya",
+            "jam": "19:06",
+            "sisa": "1 menit lagi",
+            "suasana": "petang",
+            "tanggal": "2026-12-28"
+        },
+        {
+            "wib": "2026-12-28 19:06:00",
+            "nama": "Subuh",
+            "jam": "03:51",
+            "sisa": "8 jam 45 menit lagi",
+            "suasana": "malam",
+            "tanggal": "2026-12-29"
+        },
+        {
+            "wib": "2026-12-28 19:07:00",
+            "nama": "Subuh",
+            "jam": "03:51",
+            "sisa": "8 jam 44 menit lagi",
+            "suasana": "malam",
+            "tanggal": "2026-12-29"
+        },
+        {
+            "wib": "2026-12-28 23:59:59",
+            "nama": "Subuh",
+            "jam": "03:51",
+            "sisa": "3 jam 52 menit lagi",
+            "suasana": "malam",
+            "tanggal": "2026-12-29"
+        },
+        {
+            "wib": "2026-12-29 00:00:00",
+            "nama": "Subuh",
+            "jam": "03:51",
+            "sisa": "3 jam 51 menit lagi",
+            "suasana": "malam",
+            "tanggal": "2026-12-29"
+        },
+        {
+            "wib": "2026-12-31 21:00:00",
+            "nama": "Subuh",
+            "jam": "03:53",
+            "sisa": "6 jam 53 menit lagi",
+            "suasana": "malam",
+            "tanggal": "2027-01-01"
+        },
+        {
+            "wib": "2027-01-01 00:00:00",
+            "nama": "Subuh",
+            "jam": "03:53",
+            "sisa": "3 jam 53 menit lagi",
+            "suasana": "malam",
+            "tanggal": "2027-01-01"
+        },
+        {
+            "wib": "2027-01-31 21:10:00",
+            "nama": "Subuh",
+            "jam": "04:10",
+            "sisa": "7 jam lagi",
+            "suasana": "malam",
+            "tanggal": "2027-02-01"
+        }
+    ]
+}

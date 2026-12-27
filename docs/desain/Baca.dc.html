@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Baca surah Al-Mulk</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Scheherazade+New:wght@400;500&display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #FFFFFF; color: #10183A; font-family: 'Albert Sans', sans-serif; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 8px; padding: 10px 20px 10px 8px; border-bottom: 1px solid #DDE0EA">
+    <a href="Alquran.dc.html" aria-label="Kembali ke daftar surah" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10183A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <div style="flex: 1">
+      <h1 style="margin: 0; font-size: 20px; line-height: 25px; font-weight: 700">Al-Mulk</h1>
+      <p style="margin: 0; font-size: 14px; line-height: 19px; color: #4C5470">Kerajaan, 30 ayat</p>
+    </div>
+    <span lang="ar" dir="rtl" style="font-family: 'Scheherazade New', serif; font-size: 30px; line-height: 44px">الملك</span>
+  </header>
+  <main style="flex: 1; min-height: 0; overflow-y: auto; padding: 0 20px">
+    <sc-for list="{{ayat}}" as="a" hint-placeholder-count="3">
+      <article style="padding: 18px 0 20px; border-bottom: 1px solid #DDE0EA">
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <span style="font-size: 15px; font-weight: 600; color: #4C5470">Ayat {{a.n}}</span>
+          <button onClick="{{a.mark}}" style="height: 44px; padding: 0; border: 0; background: transparent; color: #26346E; font: 600 15px 'Albert Sans', sans-serif; cursor: pointer">{{a.label}}</button>
+        </div>
+        <p lang="ar" dir="rtl" style="margin: 4px 0 0; font-family: 'Scheherazade New', serif; font-size: {{size}}; line-height: 2; text-align: right">{{a.ar}}</p>
+        <sc-if value="{{tr}}" hint-placeholder-val="{{ true }}">
+          <p style="margin: 12px 0 0; font-size: 16px; line-height: 25px; color: #343C5A">{{a.id}}</p>
+        </sc-if>
+      </article>
+    </sc-for>
+  </main>
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 20px 14px; border-top: 1px solid #DDE0EA">
+    <button onClick="{{toggle}}" aria-pressed="{{tr}}" style="height: 48px; padding: 0 18px; border: 1.5px solid #10183A; border-radius: 24px; background: #FFFFFF; color: #10183A; font: 600 15px 'Albert Sans', sans-serif; cursor: pointer">{{trLabel}}</button>
+    <div style="display: flex; gap: 8px">
+      <button onClick="{{smaller}}" aria-label="Perkecil huruf Arab" style="width: 48px; height: 48px; border: 0; border-radius: 24px; background: #E6E9F5; color: #10183A; font: 600 15px 'Albert Sans', sans-serif; cursor: pointer">A</button>
+      <button onClick="{{bigger}}" aria-label="Perbesar huruf Arab" style="width: 48px; height: 48px; border: 0; border-radius: 24px; background: #E6E9F5; color: #10183A; font: 600 23px 'Albert Sans', sans-serif; cursor: pointer">A</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { tr: true, size: 31, last: 3 }; }
+renderVals() {
+const s = this.state, data = [{"n": 1, "ar": "تَبَٰرَكَ ٱلَّذِي بِيَدِهِ ٱلۡمُلۡكُ وَهُوَ عَلَىٰ كُلِّ شَيۡءٖ قَدِيرٌ", "id": "Mahasuci Allah yang menguasai (segala) kerajaan, Dan Dia Mahakuasa atas segala sesuatu"}, {"n": 2, "ar": "ٱلَّذِي خَلَقَ ٱلۡمَوۡتَ وَٱلۡحَيَوٰةَ لِيَبۡلُوَكُمۡ أَيُّكُمۡ أَحۡسَنُ عَمَلٗاۚ وَهُوَ ٱلۡعَزِيزُ ٱلۡغَفُورُ", "id": "Yang menciptakan mati dan hidup, untuk menguji kamu, siapa di antara kamu yang lebih baik amalnya. Dan Dia Mahaperkasa, Maha Pengampun"}, {"n": 3, "ar": "ٱلَّذِي خَلَقَ سَبۡعَ سَمَٰوَٰتٖ طِبَاقٗاۖ مَّا تَرَىٰ فِي خَلۡقِ ٱلرَّحۡمَٰنِ مِن تَفَٰوُتٖۖ فَٱرۡجِعِ ٱلۡبَصَرَ هَلۡ تَرَىٰ مِن فُطُورٖ", "id": "Yang menciptakan tujuh langit berlapis-lapis. Tidak akan kamu lihat sesuatu yang tidak seimbang pada ciptaan Tuhan Yang Maha Pengasih. Maka lihatlah sekali lagi, adakah kamu lihat sesuatu yang cacat"}, {"n": 4, "ar": "ثُمَّ ٱرۡجِعِ ٱلۡبَصَرَ كَرَّتَيۡنِ يَنقَلِبۡ إِلَيۡكَ ٱلۡبَصَرُ خَاسِئٗا وَهُوَ حَسِيرٞ", "id": "Kemudian ulangi pandangan(mu) sekali lagi (dan) sekali lagi, niscaya pandanganmu akan kembali kepadamu tanpa menemukan cacat dan ia (pandanganmu) dalam keadaan letih"}, {"n": 5, "ar": "وَلَقَدۡ زَيَّنَّا ٱلسَّمَآءَ ٱلدُّنۡيَا بِمَصَٰبِيحَ وَجَعَلۡنَٰهَا رُجُومٗا لِّلشَّيَٰطِينِۖ وَأَعۡتَدۡنَا لَهُمۡ عَذَابَ ٱلسَّعِيرِ", "id": "Dan sungguh, telah Kami hiasi langit yang dekat, dengan bintang-bintang dan Kami jadikannya (bintang-bintang itu) sebagai alat-alat pelempar setan, dan Kami sediakan bagi mereka azab neraka yang menyala-nyala"}];
+return {
+tr: s.tr, size: s.size + 'px',
+trLabel: s.tr ? 'Sembunyikan arti' : 'Tampilkan arti',
+toggle: () => this.setState({ tr: !s.tr }),
+smaller: () => this.setState({ size: Math.max(25, s.size - 3) }),
+bigger: () => this.setState({ size: Math.min(43, s.size + 3) }),
+ayat: data.map(a => ({ ...a, label: s.last === a.n ? 'Terakhir dibaca' : 'Tandai', mark: () => this.setState({ last: a.n }) }))
+};
+}
+}
+</script>
+</body>
+</html>

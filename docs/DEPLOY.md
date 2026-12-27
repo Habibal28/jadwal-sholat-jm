@@ -1,0 +1,52 @@
+# Panduan deploy
+
+Untuk shared hosting (cPanel) dengan PHP 8.3. Server tidak perlu Node, database, Redis, atau cron.
+
+## 1. Bangun di komputer
+
+Kerjakan di salinan folder supaya alat pengembangan di folder kerja tidak ikut terhapus.
+
+```bash
+composer install --no-dev --optimize-autoloader
+npm ci && npm run build
+```
+
+Isi `APP_URL` di `.env` dengan alamat asli dulu, lalu jalankan `php artisan imsakiyah:pdf` supaya alamat situs tercetak di PDF.
+
+## 2. Unggah
+
+Unggah semuanya **kecuali** `node_modules`, `tests`, `docs`, `.git`, `.env`, dan `public/hot`.
+
+Letakkan proyek **di luar** `public_html`, lalu arahkan *Document Root* subdomain ke folder `public`. Jangan arahkan ke folder proyek, karena `.env` bisa terbaca orang.
+
+## 3. Atur di server
+
+Buat `.env` dari `.env.example`, lalu ubah:
+
+```text
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://alamat-subdomain
+KONTAK_EMAIL=alamat email untuk laporan kesalahan
+```
+
+Dengan SSH atau Terminal cPanel:
+
+```bash
+php artisan key:generate
+php artisan optimize
+```
+
+Tanpa SSH: jalankan `php artisan key:generate --show` di komputer, tempel hasilnya ke `APP_KEY` di server, lalu lewati `optimize`. Situs tetap jalan, hanya sedikit lebih lambat. Jangan mengunggah isi `bootstrap/cache` dari komputer, karena menyimpan alamat folder komputer.
+
+Folder `storage` dan `bootstrap/cache` harus bisa ditulis (izin 755 atau 775).
+
+## 4. Periksa
+
+- Buka 3 kota dan cocokkan jamnya dengan situs Bimas Islam Kemenag.
+- `/komponen` harus 404, dan `/jadwal/kota-surabaya?suasana=siang` tidak mengubah langit.
+- `/.env` tidak boleh bisa dibuka.
+
+## Memperbarui
+
+Setiap kali unggah ulang, jalankan `php artisan optimize` lagi. Setelah sidang isbat: ubah `config/ramadan.php`, jalankan `php artisan imsakiyah:pdf`, unggah `config/ramadan.php` dan `public/pdf`, lalu `php artisan optimize`.

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Jadwal salat Surabaya</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+<div style="width: 390px; font-family: 'Albert Sans', sans-serif">
+<sc-if value="{{showTry}}" hint-placeholder-val="{{ true }}">
+<section aria-label="Pratinjau suasana" style="padding: 14px 16px; background: #E9EBF3; color: #10183A">
+<p style="margin: 0 0 8px; font-size: 14px; line-height: 20px">Coba suasana. Bagian ini hanya untuk pratinjau, tidak ikut tayang.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{tries}}" as="b" hint-placeholder-count="7"><button onClick="{{b.go}}" aria-pressed="{{b.on}}" style="height: 44px; padding: 0 14px; border: 0; border-radius: 22px; background: {{b.bg}}; color: {{b.fg}}; font: 600 15px 'Albert Sans', sans-serif; cursor: pointer">{{b.label}}</button></sc-for>
+</div>
+</section>
+</sc-if>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #FFFFFF; font-family: 'Albert Sans', sans-serif; font-variant-numeric: tabular-nums; overflow: hidden">
+<section style="position: relative; flex: none; height: 410px; box-sizing: border-box; background: {{sky}}; color: {{ink}}">
+<svg aria-hidden="true" viewBox="0 0 390 410" style="position: absolute; inset: 0; width: 100%; height: 100%">
+
+<g fill="#FFFFFF" opacity="{{star}}"><circle cx="128" cy="85" r="0.7"/><circle cx="377" cy="109" r="1"/><circle cx="87" cy="31" r="0.7"/><circle cx="18" cy="110" r="1.4"/><circle cx="156" cy="23" r="0.7"/><circle cx="274" cy="145" r="1"/><circle cx="149" cy="52" r="0.7"/><circle cx="142" cy="62" r="0.7"/><circle cx="336" cy="74" r="1"/><circle cx="107" cy="50" r="1"/><circle cx="156" cy="168" r="1.4"/><circle cx="198" cy="30" r="1.4"/><circle cx="180" cy="179" r="1"/><circle cx="267" cy="71" r="0.7"/><circle cx="134" cy="129" r="1"/><circle cx="53" cy="148" r="1"/><circle cx="11" cy="82" r="1.4"/><circle cx="368" cy="87" r="1.4"/><circle cx="107" cy="113" r="1"/><circle cx="314" cy="81" r="1"/><circle cx="239" cy="49" r="0.7"/><circle cx="164" cy="74" r="0.7"/><circle cx="49" cy="19" r="1"/><circle cx="328" cy="79" r="1.4"/><circle cx="281" cy="173" r="1"/><circle cx="366" cy="95" r="0.7"/><circle cx="352" cy="58" r="0.7"/><circle cx="219" cy="59" r="1.4"/><circle cx="331" cy="120" r="1"/><circle cx="102" cy="99" r="1"/><circle cx="309" cy="90" r="1.4"/><circle cx="293" cy="58" r="1"/><circle cx="59" cy="23" r="1.4"/><circle cx="125" cy="79" r="1.4"/></g><g fill="#FFFFFF" opacity="{{cloud}}"><path transform="translate(150 262) scale(0.55)" d="M0 0a18 18 0 0 1 4-35a30 30 0 0 1 56-8a24 24 0 0 1 36 12a16 16 0 0 1 2 31z"/><path transform="translate(262 214) scale(0.42)" d="M0 0a18 18 0 0 1 4-35a30 30 0 0 1 56-8a24 24 0 0 1 36 12a16 16 0 0 1 2 31z"/></g><path transform="translate(312 158) scale(0.8)" d="M8 -30A31 31 0 1 0 30 10A25 25 0 0 1 8 -30Z" fill="#F6EFD2" opacity="{{moon}}"/><circle cx="{{sx}}" cy="{{sy}}" r="{{sr}}" fill="{{fill}}"/>
+<rect y="334" width="390" height="76" fill="{{sea}}"/>
+<g fill="{{br}}"><rect y="315" width="390" height="5"/><rect x="12" y="320" width="4" height="20"/><rect x="50" y="320" width="4" height="20"/><rect x="88" y="320" width="4" height="20"/><rect x="126" y="320" width="4" height="20"/><path d="M204 344L209 206H215L220 344H216L212 242L208 344Z"/><path d="M324 344L329 206H335L340 344H336L332 242L328 344Z"/></g>
+<path d="M212 218L204 316M212 218L220 316M212 224L196 316M212 224L228 316M212 230L188 316M212 230L236 316M212 236L180 316M212 236L244 316M212 242L172 316M212 242L252 316M212 248L164 316M212 248L260 316M212 254L156 316M212 254L268 316M332 218L324 316M332 218L340 316M332 224L316 316M332 224L348 316M332 230L308 316M332 230L356 316M332 236L300 316M332 236L364 316M332 242L292 316M332 242L372 316M332 248L284 316M332 248L380 316M332 254L276 316M332 254L388 316" stroke="{{br}}" stroke-width="1" fill="none"/>
+</svg>
+<div style="position: relative; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; padding: 10px 20px 14px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<button style="display: flex; align-items: center; gap: 6px; height: 44px; padding: 0; border: 0; background: transparent; color: {{ink}}; font: 700 18px 'Albert Sans', sans-serif; cursor: pointer">Kota Surabaya<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{ink}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+<span style="font-size: 15px">Senin, 28 Des 2026</span>
+</div>
+<h1 style="margin: 10px 0 0; font-size: 27px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em">{{next}} {{left}}</h1>
+<p style="margin: 4px 0 0 -3px; font-size: 92px; line-height: 88px; font-weight: 700; letter-spacing: -0.04em">{{time}}</p>
+<div style="display: flex; gap: 10px; margin-top: auto">
+<button style="flex: 1; height: 48px; padding: 0; border: 0; border-radius: 24px; background: #FFFFFF; color: #10183A; font: 600 16px 'Albert Sans', sans-serif; cursor: pointer">Ingatkan saya</button>
+<button style="flex: 1; height: 48px; padding: 0; border: 1.5px solid #FFFFFF; border-radius: 24px; background: #10183A; color: #FFFFFF; font: 600 16px 'Albert Sans', sans-serif; cursor: pointer">Kirim ke WhatsApp</button>
+</div>
+</div>
+</section>
+<main aria-label="Jadwal hari ini" style="flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 8px 8px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<div style="flex: 1; display: flex; justify-content: space-between; align-items: center; padding: 0 12px; border-radius: 12px; background: {{r.bg}}; color: {{r.fg}}; font-size: 19px; font-weight: {{r.w}}"><span>{{r.name}}</span><span style="font-size: 22px">{{r.t}}</span></div>
+</sc-for>
+</main>
+  <nav aria-label="Menu utama" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 8px 12px 12px; background: #FFFFFF; border-top: 1px solid #DDE0EA; font-size: 15px; text-align: center">
+    <a href="Main.dc.html" aria-current="page" style="display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 24px; background: #E6E9F5; color: #10183A; font-weight: 700; text-decoration: none">Jadwal</a>
+    <a href="Alquran.dc.html" style="display: flex; align-items: center; justify-content: center; height: 48px; color: #4C5470; font-weight: 500; text-decoration: none">Alquran</a>
+    <a href="Imsakiyah.dc.html" style="display: flex; align-items: center; justify-content: center; height: 48px; color: #4C5470; font-weight: 500; text-decoration: none">Imsakiyah</a>
+  </nav>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"suasana": {"editor": "enum", "options": ["malam", "fajar", "terbit", "siang", "sore", "petang", "kini"], "default": "sore"}, "tombol": {"editor": "boolean", "default": true}, "$preview": {"width": 390, "height": 1014}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { mood: null }; }
+renderVals() {
+const NAMES = ['Subuh', 'Terbit', 'Zuhur', 'Asar', 'Magrib', 'Isya'];
+const CITY = {
+Surabaya: ['03.51', '05.13', '11.34', '15.00', '17.49', '19.06'],
+Banyuwangi: ['03.42', '05.04', '11.27', '14.54', '17.44', '19.01'],
+Malang: ['03.50', '05.12', '11.34', '15.01', '17.51', '19.08'],
+Pacitan: ['03.55', '05.17', '11.41', '15.07', '17.58', '19.14']
+};
+const D = '#10183A', W = '#FFFFFF';
+const MOOD = {
+malam: { label: 'Malam', at: 150, sky: ['#070B22', '#0D1438', '#172052', '#2A3775'], ink: W, sea: '#080D28', br: '#040717', sun: 0, moon: 1, star: 1, cloud: 0, glow: 0 },
+fajar: { label: 'Subuh', at: 270, sky: ['#1D2557', '#4A4583', '#A0688F', '#F5B48C'], ink: W, sea: '#1A2250', br: '#10183A', sun: 0, moon: 0, star: 0.45, cloud: 0, glow: 0 },
+terbit: { label: 'Terbit', at: 340, sky: ['#9DB9E3', '#D3BFDC', '#F8C3B4', '#FFDDA6'], ink: D, sea: '#3D5A8C', br: '#24345F', sun: 'low', fill: '#FFF6DC', moon: 0, star: 0, cloud: 0, glow: 1 },
+siang: { label: 'Siang', at: 780, sky: ['#6DB5E8', '#93CBF0', '#BCE0F6', '#E6F4FB'], ink: D, sea: '#2B689A', br: '#22406B', sun: 'high', fill: '#FFE68F', moon: 0, star: 0, cloud: 1, glow: 0 },
+sore: { label: 'Sore', at: 997, sky: ['#1A2456', '#4B3E78', '#B4576A', '#F09A62'], ink: W, sea: '#141C46', br: '#10183A', sun: 'set', fill: '#FFE2A8', moon: 0, star: 0, cloud: 0, glow: 1 },
+petang: { label: 'Petang', at: 1100, sky: ['#151A45', '#3A2C63', '#7C3B66', '#C45F5B'], ink: W, sea: '#10163A', br: '#0A0F2B', sun: 0, moon: 0, star: 0.6, cloud: 0, glow: 0 }
+};
+const min = t => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
+const T = CITY.Surabaya.map(min);
+const n = new Date(), wib = (n.getUTCHours() * 60 + n.getUTCMinutes() + 420) % 1440;
+const pick = this.state.mood ?? this.props.suasana ?? 'sore';
+const now = pick === 'kini' ? wib : MOOD[pick].at;
+const key = pick !== 'kini' ? pick : now < T[0] || now >= T[5] ? 'malam' : now < T[1] ? 'fajar' : now < T[1] + 60 ? 'terbit' : now < T[3] ? 'siang' : now < T[4] ? 'sore' : 'petang';
+const m = MOOD[key];
+let i = T.findIndex(t => t > now);
+const left = i < 0 ? T[0] + 1440 - now : T[i] - now;
+if (i < 0) i = 0;
+const h = Math.floor(left / 60), mm = left % 60;
+const S = {"low": [272, 296, 28], "set": [272, 284, 32], "high": [316, 150, 25]}[m.sun] || [0, 0, 0];
+return {
+showTry: this.props.tombol ?? true,
+tries: [['kini', 'Sekarang'], ...Object.keys(MOOD).map(k => [k, MOOD[k].label])].map(([k, label]) => ({ label, on: k === pick, bg: k === pick ? D : W, fg: k === pick ? W : D, go: () => this.setState({ mood: k }) })),
+sky: 'linear-gradient(180deg, ' + m.sky[0] + ' 0%, ' + m.sky[1] + ' 42%, ' + m.sky[2] + ' 68%, ' + m.sky[3] + ' 85%)',
+ink: m.ink, sea: m.sea, br: m.br, fill: m.fill || W, sx: S[0], sy: S[1], sr: S[2],
+moon: m.moon, star: m.star, cloud: m.cloud, glow: m.glow,
+btn: m.ink, btnInk: m.ink === W ? D : W, alt: m.ink === W ? D : W, altInk: m.ink,
+next: NAMES[i], time: CITY.Surabaya[i], left: (h ? h + ' jam' : '') + (h && mm ? ' ' : '') + (mm ? mm + ' menit' : '') + ' lagi',
+rows: NAMES.map((name, j) => ({ name, t: CITY.Surabaya[j], bg: j === i ? '#FCE6DA' : 'transparent', fg: j === i ? '#7E2415' : T[j] <= now ? '#5A617B' : D, w: j === i ? 700 : 500 })),
+cities: ['Banyuwangi', 'Malang', 'Pacitan'].map(name => ({ name, t: CITY[name][i] }))
+};
+}
+}
+</script>
+</body>
+</html>

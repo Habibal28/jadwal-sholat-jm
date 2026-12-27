@@ -1,0 +1,32 @@
+/* Sumber tunggal nilai desain. Salin ke resources/css dan daftarkan di @theme Tailwind. */
+:root {
+  --navy: #10183A;        /* teks utama, tombol */
+  --biru: #26346E;        /* aksi sekunder, pita terakhir dibaca */
+  --teks: #343C5A;        /* terjemahan */
+  --redup: #4C5470;       /* keterangan */
+  --lewat: #5A617B;       /* waktu salat yang sudah lewat */
+  --garis: #DDE0EA;
+  --garis-input: #7A819C;
+  --permukaan: #FFFFFF;
+  --aktif: #E6E9F5;       /* menu yang sedang dibuka */
+  --sorot: #FCE6DA;       /* salat berikutnya */
+  --sorot-teks: #7E2415;
+  --magrib: #A23523;      /* kolom Magrib di imsakiyah */
+  --kuning: #F5D272;      /* tombol unduh PDF */
+  --kuning-muda: #FBEFCB; /* pita perkiraan */
+  --kuning-teks: #3A2A08;
+
+  --font-ui: "Albert Sans", system-ui, sans-serif;
+  --font-arab: "Scheherazade New", serif;
+
+  --radius: 12px;
+  --radius-tombol: 24px;
+}
+
+/* Langit: gradien 180deg, titik henti 0%, 42%, 68%, 85% */
+[data-suasana="malam"]  { --l1:#070B22; --l2:#0D1438; --l3:#172052; --l4:#2A3775; --tinta:#FFFFFF; --laut:#080D28; --jembatan:#040717; }
+[data-suasana="fajar"]  { --l1:#1D2557; --l2:#4A4583; --l3:#A0688F; --l4:#F5B48C; --tinta:#FFFFFF; --laut:#1A2250; --jembatan:#10183A; }
+[data-suasana="terbit"] { --l1:#9DB9E3; --l2:#D3BFDC; --l3:#F8C3B4; --l4:#FFDDA6; --tinta:#10183A; --laut:#3D5A8C; --jembatan:#24345F; --matahari:#FFF6DC; }
+[data-suasana="siang"]  { --l1:#6DB5E8; --l2:#93CBF0; --l3:#BCE0F6; --l4:#E6F4FB; --tinta:#10183A; --laut:#2B689A; --jembatan:#22406B; --matahari:#FFE68F; }
+[data-suasana="sore"]   { --l1:#1A2456; --l2:#4B3E78; --l3:#B4576A; --l4:#F09A62; --tinta:#FFFFFF; --laut:#141C46; --jembatan:#10183A; --matahari:#FFE2A8; }
+[data-suasana="petang"] { --l1:#151A45; --l2:#3A2C63; --l3:#7C3B66; --l4:#C45F5B; --tinta:#FFFFFF; --laut:#10163A; --jembatan:#0A0F2B; }

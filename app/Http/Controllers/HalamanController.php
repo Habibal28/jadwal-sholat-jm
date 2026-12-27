@@ -1,0 +1,112 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Jadwal\Imsakiyah;
+use App\Jadwal\Jadwal;
+use App\Jadwal\Pengingat;
+use App\Jadwal\Waktu;
+use Carbon\CarbonImmutable;
+
+class HalamanController
+{
+    public function __construct(private Jadwal $jadwal) {}
+
+    public function beranda()
+    {
+        return $this->halamanJadwal(config('situs.kota_bawaan'), true);
+    }
+
+    public function jadwal(string $kota)
+    {
+        return $this->halamanJadwal($kota, false);
+    }
+
+    private function halamanJadwal(string $slug, bool $beranda)
+    {
+        $kota = $this->jadwal->kota($slug) ?? abort(404);
+        $kini = CarbonImmutable::now('Asia/Jakarta');
+        $hari = [];
+        foreach (array_unique([$slug, ...config('situs.kota_lain')]) as $s) {
+            $hari[$s] = $this->jadwal->rentang($s, $kini->startOfDay(), 2);
+        }
+        $hitungan = Waktu::hitung($hari[$slug], $kini);
+
+        return view('halaman.jadwal', [
+            'kota' => $kota,
+            'hitungan' => $hitungan,
+            'lain' => $this->kotaLain($slug, $hari, $hitungan),
+            'awal' => [
+                'kota' => $slug, 'nama' => $kota['nama'], 'dasar' => '/jadwal/', 'ingat' => $beranda,
+                'hari' => array_map(fn ($h) => (object) $h, $hari),
+                'lain' => array_map(fn ($s) => [$s, $this->namaPendek($s)], config('situs.kota_lain')),
+            ],
+        ]);
+    }
+
+    private function kotaLain(string $slug, array $hari, array $hitungan): array
+    {
+        $daftar = array_slice(array_diff(config('situs.kota_lain'), [$slug]), 0, 3);
+        $b = $hitungan['berikut'];
+
+        return array_map(fn ($s) => [
+            'slug' => $s,
+            'nama' => $this->namaPendek($s),
+            'jam' => $b ? ($hari[$s][$b['tanggal']][Waktu::LETAK[$b['indeks']]] ?? null) : null,
+        ], $daftar);
+    }
+
+    private function namaPendek(string $slug): string
+    {
+        return preg_replace('/^(Kota|Kabupaten) /', '', $this->jadwal->kota($slug)['nama']);
+    }
+
+    public function pengingat(string $kota)
+    {
+        $kota = $this->jadwal->kota($kota) ?? abort(404);
+        $hari = $this->jadwal->rentang($kota['slug'], CarbonImmutable::now('Asia/Jakarta')->startOfDay(), 30);
+        abort_if($hari === [], 404);
+
+        return response(Pengingat::ics($kota, $hari, url('/')), 200, [
+            'Content-Type' => 'text/calendar; charset=utf-8',
+            'Content-Disposition' => "attachment; filename=\"salat-{$kota['slug']}.ics\"",
+        ]);
+    }
+
+    public function imsakiyah(Imsakiyah $imsakiyah, ?string $kota = null)
+    {
+        $data = $this->jadwal->kota($kota ?? config('situs.kota_bawaan')) ?? abort(404);
+
+        return view('halaman.imsakiyah', [
+            'kota' => $data,
+            'tabel' => $imsakiyah->tabel($data['slug']),
+            'pdf' => Imsakiyah::urlPdf($data['slug']),
+            'awal' => ['kota' => $data['slug'], 'dasar' => '/imsakiyah/', 'ingat' => $kota === null],
+        ]);
+    }
+
+    public function tentang()
+    {
+        return view('halaman.tentang');
+    }
+
+    public function komponen()
+    {
+        return view('halaman.komponen');
+    }
+
+    public function sitemap()
+    {
+        $url = [url('/imsakiyah'), url('/tentang')];
+        foreach (array_keys($this->jadwal->semuaKota()) as $slug) {
+            array_push($url, url("/jadwal/$slug"), url("/imsakiyah/$slug"));
+        }
+
+        return response()->view('sitemap', ['url' => $url])->header('Content-Type', 'application/xml');
+    }
+
+    public function robots()
+    {
+        return response("User-agent: *\nAllow: /\n\nSitemap: ".url('/sitemap.xml')."\n", 200, ['Content-Type' => 'text/plain; charset=utf-8']);
+    }
+}
