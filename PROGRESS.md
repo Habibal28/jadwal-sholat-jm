@@ -9,7 +9,7 @@
 | D5. Imsakiyah | Selesai | 38 PDF di `public/pdf/imsakiyah` |
 | D6. Siap tayang | Selesai | `docs/DEPLOY.md`, Lighthouse |
 | QA 1.0 | Selesai, kecuali bagian pemilik | `docs/laporan-qa-rilis-1.0.md` |
-| Release 1.0 | **Menunggu pemilik** | Hosting, subdomain, dan persetujuan tayang |
+| Release 1.0 | Digantikan 1.3 | `rilis/rilis-1.0.zip` tidak perlu diunggah |
 | D7. Alquran | Selesai di branch `rilis-1.1-alquran` | `tests/Feature/QuranDataTest.php`, `QuranHalamanTest.php` |
 | QA 1.1 | Selesai, dengan catatan | `docs/laporan-qa-rilis-1.1.md` |
 | Release 1.1 | **Ditahan** | Menunggu jawaban LPMQ. Paket unggah belum dibuat |
@@ -17,7 +17,7 @@
 | QA 1.2 | Selesai, kecuali HP asli | `docs/laporan-qa-rilis-1.2.md` |
 | Release 1.2 | **Ditahan** | Memuat 1.1, jadi menunggu LPMQ. Paket unggah belum dibuat |
 | Rilis 1.3: tampilan baru dan statistik | Selesai di branch `rilis-1.3-tampilan` | `docs/laporan-qa-rilis-1.3.md`, gambar di `docs/desain/1.3/` |
-| Release 1.3 | **Belum** | Bisa tayang tanpa Alquran dengan `ALQURAN=false` |
+| Release 1.3 | **Menunggu pemilik** | `rilis/rilis-1.3.zip`, Alquran disembunyikan. Menunggu hosting, subdomain, dan persetujuan tayang |
 
 ## Hal terbuka
 
