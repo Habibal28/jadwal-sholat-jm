@@ -6,6 +6,7 @@ use App\Jadwal\Imsakiyah;
 use App\Jadwal\Jadwal;
 use App\Jadwal\Pengingat;
 use App\Jadwal\Waktu;
+use App\Quran\Quran;
 use Carbon\CarbonImmutable;
 
 class HalamanController
@@ -85,6 +86,33 @@ class HalamanController
         ]);
     }
 
+    public function quran(Quran $quran)
+    {
+        return view('halaman.quran', ['daftar' => $quran->daftar()]);
+    }
+
+    public function baca(Quran $quran, int $surah)
+    {
+        $daftar = $quran->daftar();
+
+        return view('halaman.baca', [
+            'surah' => $daftar[$surah] ?? abort(404),
+            'ayat' => $quran->ayat($surah),
+            'basmalah' => $quran->basmalah($surah),
+            'sebelum' => $daftar[$surah - 1] ?? null,
+            'sesudah' => $daftar[$surah + 1] ?? null,
+        ]);
+    }
+
+    /** Satu ayat untuk "Lanjut baca" di halaman jadwal. */
+    public function ayat(Quran $quran, int $surah, int $ayat)
+    {
+        $data = $quran->daftar()[$surah] ?? abort(404);
+        $isi = $quran->ayat($surah)[$ayat - 1] ?? abort(404);
+
+        return response()->json(['surah' => $surah, 'ayat' => $ayat, 'nama' => $data['nama'], 'arab' => $isi['arab'], 'arti' => $isi['arti']]);
+    }
+
     public function tentang()
     {
         return view('halaman.tentang');
@@ -97,7 +125,7 @@ class HalamanController
 
     public function sitemap()
     {
-        $url = [url('/imsakiyah'), url('/tentang')];
+        $url = [url('/imsakiyah'), url('/quran'), url('/tentang'), ...array_map(fn ($n) => url("/quran/$n"), range(1, 114))];
         foreach (array_keys($this->jadwal->semuaKota()) as $slug) {
             array_push($url, url("/jadwal/$slug"), url("/imsakiyah/$slug"));
         }

@@ -151,9 +151,109 @@ tambah('imsakiyah: hari ini disorot, pindah kota', { wib: '2027-02-10T10:00:00' 
     const [unduhan] = await Promise.all([hal.waitForEvent('download'), hal.getByRole('link', { name: 'Unduh PDF' }).click()]);
     assert.equal(unduhan.suggestedFilename(), 'imsakiyah-kota-kediri-2027.pdf');
 });
+tambah('alquran: cari surah, nomor ayat, dan pesan kosong', {}, async (hal) => {
+    await hal.goto('/quran');
+    const kotak = hal.getByLabel('Cari surah atau nomor ayat');
+    const tampil = () => hal.locator('.surah:visible').count();
+    assert.equal(await tampil(), 114);
+    assert.equal(await hal.getByText('Terakhir dibaca').isVisible(), false);
+    await kotak.fill('kahfi');
+    assert.equal(await tampil(), 1);
+    await kotak.fill('xyz');
+    await hal.getByText('Surah tidak ditemukan.').waitFor();
+    await kotak.fill('67:31');
+    await hal.getByText('Al-Mulk hanya sampai ayat 30.').waitFor();
+    await kotak.fill('67:3');
+    await hal.getByRole('link', { name: 'Buka Al-Mulk ayat 3' }).waitFor();
+    await kotak.press('Enter');
+    await hal.waitForURL('**/quran/67#ayat-3');
+    const letak = await hal.locator('#ayat-3').evaluate((e) => [e.getBoundingClientRect().top, document.querySelector('header').offsetHeight]);
+    assert.ok(letak[0] >= letak[1] - 1 && letak[0] < 200, `ayat tertutup kepala halaman: ${letak}`);
+});
+tambah('alquran: tandai, lanjutkan, dan bagian bacaan di jadwal laptop', { layar: LAPTOP }, async (hal) => {
+    await hal.goto('/jadwal/kota-surabaya');
+    assert.equal(await hal.locator('.lanjut-baca').isVisible(), false);
+    await hal.goto('/quran/67');
+    await hal.getByRole('button', { name: 'Tandai ayat 3', exact: true }).click();
+    await hal.getByRole('button', { name: 'Terakhir dibaca ayat 3' }).waitFor();
+    const arab = await hal.locator('#ayat-3 .arab').textContent();
+    if (GAMBAR) await hal.screenshot({ path: `${GAMBAR}/baca-laptop.png` });
+    await hal.goto('/quran');
+    await hal.getByText('Al-Mulk ayat 3').waitFor();
+    if (GAMBAR) await hal.screenshot({ path: `${GAMBAR}/quran-laptop.png` });
+    await hal.getByRole('link', { name: /Lanjutkan/ }).click();
+    await hal.waitForURL('**/quran/67#ayat-3');
+    await hal.getByRole('button', { name: 'Terakhir dibaca ayat 3' }).waitFor();
+    await hal.goto('/jadwal/kota-surabaya');
+    await hal.getByRole('heading', { name: 'Lanjut baca Al-Mulk ayat 3' }).waitFor();
+    assert.equal(await hal.locator('.lanjut-baca .arab').textContent(), arab);
+    if (GAMBAR) await hal.screenshot({ path: `${GAMBAR}/jadwal-lanjut.png`, fullPage: true });
+    await hal.getByRole('link', { name: 'Buka surah' }).click();
+    await hal.waitForURL('**/quran/67#ayat-3');
+});
+tambah('alquran: arti dan ukuran huruf diingat, ayat tidak bergeser', {}, async (hal) => {
+    await hal.goto('/quran/2#ayat-100');
+    const ukuran = () => hal.locator('#ayat-1 .arab').evaluate((e) => getComputedStyle(e).fontSize);
+    const atas = () => hal.locator('#ayat-100').evaluate(async (e) => {
+        for (let i = 0; i < 8; i++) await new Promise(requestAnimationFrame); // sampai tata letak tenang
+        return Math.round(e.getBoundingClientRect().top);
+    });
+    assert.equal(await ukuran(), '31px');
+    const semula = await atas();
+    await hal.getByRole('button', { name: 'Sembunyikan arti' }).click();
+    assert.equal(await hal.locator('#ayat-100 .arti').isVisible(), false);
+    assert.ok(Math.abs(await atas() - semula) <= 2, `bergeser ${semula} ke ${await atas()}`);
+    for (let i = 0; i < 4; i++) await hal.getByRole('button', { name: 'Perbesar huruf Arab' }).click();
+    assert.ok(Math.abs(await atas() - semula) <= 2, `bergeser setelah huruf dibesarkan: ${await atas()}`);
+    assert.equal(await ukuran(), '43px');
+    assert.equal(await hal.getByRole('button', { name: 'Perbesar huruf Arab' }).isDisabled(), true);
+    await hal.reload();
+    assert.equal(await ukuran(), '43px');
+    assert.equal(await hal.locator('#ayat-1 .arti').isVisible(), false);
+    await hal.getByRole('button', { name: 'Tampilkan arti' }).click();
+    assert.equal(await hal.locator('#ayat-1 .arti').isVisible(), true);
+});
+tambah('alquran: penyimpanan ditolak atau rusak, halaman tetap jalan', {}, async (hal, k) => {
+    await hal.goto('/quran');
+    await hal.evaluate(() => { localStorage.setItem('terakhir', '2:999'); localStorage.setItem('huruf', 'x'); });
+    await hal.reload();
+    assert.equal(await hal.getByText('Terakhir dibaca').isVisible(), false);
+    const h2 = await k.newPage();
+    await h2.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('ditolak'); } }));
+    await h2.goto('/quran/112');
+    await h2.getByRole('button', { name: 'Tandai ayat 1', exact: true }).click();
+    await h2.getByRole('button', { name: 'Terakhir dibaca ayat 1' }).waitFor();
+});
+tambah('alquran: fokus keyboard tidak tertutup menu bawah', {}, async (hal) => {
+    await hal.goto('/quran');
+    await hal.locator('.surah').first().focus();
+    for (let i = 0; i < 20; i++) {
+        await hal.keyboard.press('Tab');
+        const [bawah, menu] = await hal.evaluate(() => [document.activeElement.getBoundingClientRect().bottom, document.querySelector('.menu-bawah').getBoundingClientRect().top]);
+        assert.ok(bawah <= menu + 1, `baris ${i + 2} tertutup: ${bawah} > ${menu}`);
+    }
+});
+tambah('alquran: tanpa JavaScript tetap bisa dibaca', { javaScriptEnabled: false }, async (hal) => {
+    await hal.goto('/quran');
+    await hal.getByRole('link', { name: /Al-Ikhlas/ }).click();
+    assert.equal(await hal.locator('.ayat .arab').count(), 4);
+    assert.equal(await hal.getByRole('button').count(), 0);
+});
+tambah('alquran: font Arab dari situs sendiri terpakai', {}, async (hal) => {
+    await hal.goto('/quran/67');
+    await hal.evaluate(() => document.fonts.ready);
+    assert.equal(await hal.evaluate(() => [...document.fonts].some((f) => f.family.includes('Scheherazade') && f.status === 'loaded')), true);
+    if (GAMBAR) await hal.screenshot({ path: `${GAMBAR}/baca-hp.png` });
+    await hal.getByRole('button', { name: 'Tandai ayat 3', exact: true }).click();
+    await hal.goto('/quran');
+    await hal.getByText('Al-Mulk ayat 3').waitFor();
+    if (GAMBAR) await hal.screenshot({ path: `${GAMBAR}/quran-hp.png` });
+    await hal.goto('/quran/1');
+    if (GAMBAR) await hal.screenshot({ path: `${GAMBAR}/fatihah-hp.png`, fullPage: true });
+});
 for (const lebar of [360, 390, 600, 768, 1024, 1280, 1920]) {
     tambah(`tanpa geser samping di ${lebar} px`, { wib: '2026-12-28T16:37:00', layar: { width: lebar, height: 800 } }, async (hal) => {
-        for (const url of ['/jadwal/kabupaten-probolinggo', '/imsakiyah/kabupaten-probolinggo', '/tentang', '/tidak-ada']) {
+        for (const url of ['/jadwal/kabupaten-probolinggo', '/imsakiyah/kabupaten-probolinggo', '/tentang', '/tidak-ada', '/quran', '/quran/2', '/quran/77']) {
             await hal.goto(url);
             const lebih = await hal.evaluate(() => document.documentElement.scrollWidth - innerWidth);
             assert.ok(lebih <= 0, `${url} lebih ${lebih} px`);

@@ -43,7 +43,7 @@ test('skrip awal di <head> memilih suasana yang sama untuk setiap menit', () => 
             JSON, URLSearchParams, location: { search: '' }, localStorage: { getItem: () => null },
             Date: class extends Date { static now() { return kini; } },
             document: {
-                documentElement: { classList: { add() {} }, hasAttribute: () => false, setAttribute: (_, v) => { hasil = v; } },
+                documentElement: { classList: { add() {} }, style: { setProperty() {} }, hasAttribute: () => false, setAttribute: (_, v) => { hasil = v; } },
                 getElementById: () => ({ textContent: JSON.stringify({ kota: 'x', hari: { x: hari } }) }),
             },
         });

@@ -11,5 +11,7 @@
 @foreach(['malam', 'fajar', 'terbit', 'siang', 'sore', 'petang'] as $s)<div data-suasana="{{ $s }}" class="langit-bidang mb-4"><x-langit /><p class="relative p-6 text-4xl font-bold">{{ ucfirst($s) }}</p><div class="relative flex gap-3 px-6"><x-tombol varian="langit">Satu</x-tombol><x-tombol varian="langit-garis">Dua</x-tombol></div></div>@endforeach
 </section>
 <section><h2 class="mb-3 text-2xl font-bold">Tabel imsakiyah</h2><x-tabel-imsakiyah :tabel="array_slice(app(\App\Jadwal\Imsakiyah::class)->tabel('kota-surabaya'), 0, 3, true)" nama="contoh" /></section>
+<section><h2 class="mb-3 text-2xl font-bold">Baris surah</h2><ul><x-baris-surah :surah="app(\App\Quran\Quran::class)->daftar()[67]" /></ul></section>
+<section><h2 class="mb-3 text-2xl font-bold">Ayat</h2>@php($a = app(\App\Quran\Quran::class)->ayat(1))<x-ayat :nomor="1" :isi="$a[0]" /><x-ayat :nomor="4" :isi="$a[3]" ditandai /><x-ayat :nomor="5" :isi="['arti' => null] + $a[4]" /></section>
 </main>
 </x-tata-letak>

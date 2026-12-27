@@ -10,7 +10,7 @@ test('jadwal tampil dari server, tanpa cookie, dan boleh di-cache', function () 
     $r = $this->get('/jadwal/kota-surabaya')->assertOk()
         ->assertSee('<title>Jadwal Salat Kota Surabaya Hari Ini</title>', false)
         ->assertSee('Magrib 1 jam 13 menit lagi')->assertSee('17.50')->assertSee('Senin, 28 Desember 2026')
-        ->assertDontSee('Alquran');
+        ->assertSee('Alquran');
     expect($r->headers->get('Cache-Control'))->toContain('public')->toContain('max-age=300')
         ->and($r->headers->getCookies())->toBe([])
         ->and($r->headers->get('Content-Security-Policy'))->toContain("script-src 'self' 'sha256-")->not->toContain('unsafe');

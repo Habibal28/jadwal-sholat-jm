@@ -53,4 +53,5 @@ npm run test:browser
 npm run build
 php artisan jadwal:impor 2028
 php artisan imsakiyah:pdf
+php artisan quran:impor --cek   # adakah versi terjemahan baru
 ```

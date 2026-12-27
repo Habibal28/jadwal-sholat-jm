@@ -47,6 +47,10 @@ Folder `storage` dan `bootstrap/cache` harus bisa ditulis (izin 755 atau 775).
 - `/komponen` harus 404, dan `/jadwal/kota-surabaya?suasana=siang` tidak mengubah langit.
 - `/.env` tidak boleh bisa dibuka.
 
+## Terjemahan Alquran
+
+Untuk mematikannya, tulis `QURAN_TERJEMAHAN=false` di `.env` server, lalu jalankan `php artisan optimize` lagi.
+
 ## Memperbarui
 
 Setiap kali unggah ulang, jalankan `php artisan optimize` lagi. Setelah sidang isbat: ubah `config/ramadan.php`, jalankan `php artisan imsakiyah:pdf`, unggah `config/ramadan.php` dan `public/pdf`, lalu `php artisan optimize`.

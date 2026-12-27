@@ -136,7 +136,7 @@ Satu SVG, dengan warna dan posisi benda langit yang diganti lewat CSS variable. 
 
 ### 5.4 Alquran
 
-- **Q1.** Data dari paket npm `quran-json@3.1.2` (`dist/quran_id.json`), dipecah skrip menjadi satu berkas per surah. **Teks Arab dilarang diketik, diperbaiki, atau dibuat AI.**
+- **Q1.** Teks Arab dari risan/quran-json (`text/kemenag`), terjemahan dari QuranEnc (`indonesian_affairs`), dikunci di `config/quran.php` dan dipecah `php artisan quran:impor` menjadi satu berkas per surah. **Teks Arab dilarang diketik, diperbaiki, atau dibuat AI.**
 - **Q2.** Uji otomatis: 114 surah, 6.236 ayat, dan teks tiap ayat sama persis byte demi byte dengan sumbernya.
 - **Q3.** Bandingkan juga dengan teks Tanzil setelah harakat dan tanda waqaf dibuang, karena gaya penulisan keduanya berbeda. Laporkan perbedaan yang tersisa ke pemilik. Jangan ubah datanya. Kalau Tanzil tidak bisa diunduh, catat sebagai belum diperiksa.
 - **Q4.** Basmalah tampil di atas ayat pertama, kecuali surah 1 (sudah menjadi ayat 1) dan surah 9. Teksnya diambil dari surah 1 ayat 1.
@@ -206,8 +206,8 @@ Tiap rilis melewati development, QA, lalu release. Rilis berikutnya boleh mulai 
 
 | Hal | Keadaan | Yang dilakukan |
 |---|---|---|
-| `quran-json` | CC BY-SA 4.0 | Sebutkan sumber dan lisensi di `/tentang` |
-| Terjemahan Kemenag | Izin untuk situs beriklan belum dipastikan | Pemilik menanyakan. Saklar Q9 disiapkan |
+| risan/quran-json | CC BY-SA 4.0. Menggantikan paket npm yang usang | Sebutkan sumber dan lisensi di `/tentang` |
+| Terjemahan Kemenag | Diambil lewat QuranEnc dengan syarat. Izin langsung dari Kemenag belum ada | Pemilik menanyakan. Saklar Q9 disiapkan |
 | Tanzil | Boleh dipakai dengan menyebut sumber dan menautkan tanzil.net | Hanya sebagai pembanding |
 | Subdomain | Usul: `salat.jatimmandiri.id` | Ambil dari `APP_URL`, jangan ditulis mati |
 | Hosting | Belum dipastikan | Anggap shared hosting: tanpa Node, Redis, atau proses latar di server |
@@ -216,4 +216,5 @@ Tiap rilis melewati development, QA, lalu release. Rilis berikutnya boleh mulai 
 ## 10. Perawatan tahunan
 
 1. November: jalankan `php artisan jadwal:impor 2028`, lalu commit.
-2. Sebelum Ramadan: perbarui `config/ramadan.php`, lalu jalankan `php artisan imsakiyah:pdf`.
+2. Setiap 3 bulan: jalankan `php artisan quran:impor --cek`, karena QuranEnc mensyaratkan versi terjemahan selalu terbaru.
+3. Sebelum Ramadan: perbarui `config/ramadan.php`, lalu jalankan `php artisan imsakiyah:pdf`.

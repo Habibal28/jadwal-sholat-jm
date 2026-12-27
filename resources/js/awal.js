@@ -1,6 +1,12 @@
 (function (d) {
     var e = d.documentElement, isi = d.getElementById('awal'), a = isi && JSON.parse(isi.textContent);
     e.classList.add('js');
+    try {
+        var h = +localStorage.getItem('huruf');
+        if (h >= 25 && h <= 43) e.style.setProperty('--ayat', h + 'px');
+        if (localStorage.getItem('arti') === '0') e.classList.add('tanpa-arti');
+        if (localStorage.getItem('terakhir')) e.classList.add('ada-terakhir');
+    } catch (_) {}
     if (!a) return;
     try {
         var k = localStorage.getItem('kota');

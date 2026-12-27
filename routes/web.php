@@ -13,6 +13,9 @@ Route::controller(HalamanController::class)->group(function () {
     });
     Route::middleware('cache.headers:public;max_age=3600')->group(function () {
         Route::get('/jadwal/{kota}/pengingat.ics', 'pengingat')->name('pengingat');
+        Route::get('/quran', 'quran')->name('quran');
+        Route::get('/quran/{surah}', 'baca')->where('surah', '[1-9]\d{0,2}')->name('baca');
+        Route::get('/quran/{surah}/{ayat}.json', 'ayat')->where(['surah' => '[1-9]\d{0,2}', 'ayat' => '[1-9]\d{0,2}']);
         Route::get('/tentang', 'tentang')->name('tentang');
         Route::get('/sitemap.xml', 'sitemap');
         Route::get('/robots.txt', 'robots');

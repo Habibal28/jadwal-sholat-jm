@@ -1,6 +1,8 @@
 import Alpine from '@alpinejs/csp';
 import { hitung, panjang, pendek, pesanWhatsApp, tanggalWib, besokDari, titik, LETAK } from './waktu.js';
 
+import './quran-halaman.js';
+
 const awal = JSON.parse(document.getElementById('awal')?.textContent ?? '{}');
 const simpanKota = (slug) => { try { localStorage.setItem('kota', slug); } catch { /* tidak diingat, halaman tetap jalan */ } };
 if (awal.kota && !awal.ingat) simpanKota(awal.kota);

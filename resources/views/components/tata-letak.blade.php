@@ -1,4 +1,4 @@
-@props(['judul', 'deskripsi', 'kanonik' => null, 'awal' => null, 'menu' => null, 'robots' => null])
+@props(['judul', 'deskripsi', 'kanonik' => null, 'awal' => null, 'menu' => null, 'robots' => null, 'arab' => false])
 @php($font = Vite::asset('node_modules/@fontsource-variable/albert-sans/files/albert-sans-latin-wght-normal.woff2'))
 <!doctype html>
 <html lang="id" @if(app()->isLocal()) data-uji @endif>
@@ -21,12 +21,13 @@
 @if($awal)<script type="application/json" id="awal">{!! json_encode($awal, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) !!}</script>@endif
 <script>{!! \App\Jadwal\SkripAwal::isi() !!}</script>
 @if($font)<link rel="preload" href="{{ $font }}" as="font" type="font/woff2" crossorigin>@endif
+@if($arab)<link rel="preload" href="{{ Vite::asset('node_modules/@fontsource/scheherazade-new/files/scheherazade-new-arabic-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>@endif
 @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="flex min-h-dvh flex-col">
 <a href="#isi" class="sr-only focus:not-sr-only focus:absolute focus:z-40 focus:bg-white focus:p-3">Langsung ke isi</a>
 {{ $slot }}
-<x-kaki />
-<x-menu :aktif="$menu" posisi="bawah" />
+<x-kaki :quran="$menu === 'quran'" />
+@isset($bawah){{ $bawah }}@else<x-menu :aktif="$menu" posisi="bawah" />@endisset
 </body>
 </html>

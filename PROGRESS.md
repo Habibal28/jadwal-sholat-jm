@@ -10,16 +10,28 @@
 | D6. Siap tayang | Selesai | `docs/DEPLOY.md`, Lighthouse |
 | QA 1.0 | Selesai, kecuali bagian pemilik | `docs/laporan-qa-rilis-1.0.md` |
 | Release 1.0 | **Menunggu pemilik** | Hosting, subdomain, dan persetujuan tayang |
-| D7. Alquran | Belum mulai | Lihat hal terbuka |
+| D7. Alquran | Selesai di branch `rilis-1.1-alquran` | `tests/Feature/QuranDataTest.php`, `QuranHalamanTest.php` |
+| QA 1.1 | Selesai, dengan catatan | `docs/laporan-qa-rilis-1.1.md` |
+| Release 1.1 | **Ditahan** | Menunggu jawaban LPMQ. Paket unggah belum dibuat |
 | D8. PWA | Belum mulai | |
 
 ## Hal terbuka
 
-1. **Sumber Alquran perlu diputuskan sebelum D7.** `quran-json@3.1.2` yang disebut PRD ditandai usang oleh pembuatnya: "Ships translations without redistribution rights and is unmaintained", dengan anjuran pindah ke https://quran-json.risan.workers.dev/. Paketnya sudah dilepas.
+1. **Tanyakan ke LPMQ sebelum 1.1 tayang:** apakah situs web wajib bertanda tashih, dan bolehkah terjemahan Kemenag dipakai di situs beriklan. Daftar pertanyaan ada di `reports/Sumber data Alquran pengganti.md`.
 2. Hosting dan nama subdomain belum dipastikan.
 3. `KONTAK_EMAIL` kosong. Halaman Tentang sementara mengarahkan laporan ke situs Jatim Mandiri.
+4. Dua tanda di teks Arab (U+06D5 dan U+06D4) perlu dibandingkan dengan mushaf cetak. Lihat `docs/laporan-perbandingan-tanzil.md`.
+5. Ketentuan equran.id tidak mengatur penyimpanan lokal. Dari sana hanya diambil nama surah dan artinya.
+6. Accessibility `/quran` 96 di Lighthouse, batasnya 100. Penyebabnya ada di laporan QA 1.1.
 
 ## Keputusan teknis
+
+- **Sumber Alquran diganti atas persetujuan pemilik**, 28 Desember 2026: teks Arab `kemenag` dari risan/quran-json, terjemahan `indonesian_affairs` v1.0.1 dari QuranEnc.
+- **Sumber dikunci SHA-256** di `config/quran.php`, salinan mentahnya di `tests/sumber-quran`. Impor berhenti kalau isinya berubah.
+- **Nama surah dari equran.id**, bukan dari gambar desain. Daftar di desain berasal dari paket usang, memakai ejaan Inggris, dan ada salah ketiknya.
+- **Teks tidak pernah dinormalisasi Unicode.** Normalisasi mengubah urutan harakat.
+- **Catatan kaki terjemahan** disimpan di bawah tombol "Catatan", karena QuranEnc mensyaratkan isi tidak diubah.
+- **`scroll-padding` bawah jangan dipakai.** Tombol di bilah bawah jadi ikut menggulir halaman.
 
 - **Tanpa grup `web`:** tidak ada session dan cookie, jadi halaman aman di-cache.
 - **`@alpinejs/csp`:** supaya CSP tidak memerlukan `unsafe-eval`. Skrip di `<head>` diizinkan lewat hash.

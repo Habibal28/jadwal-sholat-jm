@@ -33,7 +33,13 @@ $url = route('jadwal', $kota['slug']);
 <x-waktu-salat :nama="$baris['nama']" :jam="Waktu::titik($baris['jam'])" :keadaan="$baris['keadaan']" :indeks="$i" />
 @endforeach
 </ul>
-<div class="mt-10 hidden gap-18 md:grid md:grid-cols-2">
+<div class="mt-10 hidden gap-x-18 gap-y-10 md:grid md:grid-cols-2">
+<section class="lanjut-baca row-span-2" x-data="lanjutBaca" x-show="ada" x-cloak>
+<h2 class="text-2xl/7.5 font-bold" x-text="judul"></h2>
+<p lang="ar" dir="rtl" class="arab mt-3.5" x-text="arab"></p>
+<p class="mt-3 max-w-[62ch] text-[17px]/6.75 text-teks" x-show="arti" x-text="arti"></p>
+<x-tombol varian="biru" class="mt-4.5" href="/quran" ::href="url">Buka surah</x-tombol>
+</section>
 <section :hidden="!adaBerikut" @if(! $b) hidden @endif>
 <h2 class="mb-2.5 text-2xl/7.5 font-bold" x-text="judulLain">{{ $b['nama'] ?? 'Jadwal' }} di kota lain</h2>
 <ul>
