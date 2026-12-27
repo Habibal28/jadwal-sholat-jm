@@ -6,6 +6,7 @@ use App\Jadwal\Imsakiyah;
 use App\Jadwal\Jadwal;
 use App\Jadwal\Pengingat;
 use App\Jadwal\Waktu;
+use App\Pwa\PekerjaLatar;
 use App\Quran\Quran;
 use Carbon\CarbonImmutable;
 
@@ -116,6 +117,16 @@ class HalamanController
     public function tentang()
     {
         return view('halaman.tentang');
+    }
+
+    public function luring()
+    {
+        return view('halaman.luring');
+    }
+
+    public function pekerjaLatar()
+    {
+        return response(PekerjaLatar::isi(), 200, ['Content-Type' => 'text/javascript; charset=utf-8', 'Cache-Control' => 'no-cache']);
     }
 
     public function komponen()

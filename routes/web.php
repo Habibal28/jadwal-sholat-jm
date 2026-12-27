@@ -16,9 +16,11 @@ Route::controller(HalamanController::class)->group(function () {
         Route::get('/quran', 'quran')->name('quran');
         Route::get('/quran/{surah}', 'baca')->where('surah', '[1-9]\d{0,2}')->name('baca');
         Route::get('/quran/{surah}/{ayat}.json', 'ayat')->where(['surah' => '[1-9]\d{0,2}', 'ayat' => '[1-9]\d{0,2}']);
+        Route::get('/luring', 'luring');
         Route::get('/tentang', 'tentang')->name('tentang');
         Route::get('/sitemap.xml', 'sitemap');
         Route::get('/robots.txt', 'robots');
     });
+    Route::get('/sw.js', 'pekerjaLatar');
     Route::get('/komponen', 'komponen')->middleware(HanyaLokal::class);
 });

@@ -17,6 +17,9 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
 @endif
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/ikon/apple-180.png">
+<meta name="apple-mobile-web-app-title" content="Jadwal Salat">
 <link rel="icon" href="{{ asset('ikon.svg') }}" type="image/svg+xml">
 @if($awal)<script type="application/json" id="awal">{!! json_encode($awal, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) !!}</script>@endif
 <script>{!! \App\Jadwal\SkripAwal::isi() !!}</script>

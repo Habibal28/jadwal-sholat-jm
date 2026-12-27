@@ -21,7 +21,7 @@ class HeaderKeamanan
         if (! Vite::isRunningHot() && ! (config('app.debug') && $respons->getStatusCode() >= 500)) {
             $respons->headers->set('Content-Security-Policy', implode('; ', [
                 "default-src 'none'", "script-src 'self' ".SkripAwal::hash(), "style-src 'self'", "font-src 'self'",
-                "img-src 'self' data:", "connect-src 'self'", "manifest-src 'self'", "base-uri 'none'",
+                "img-src 'self' data:", "connect-src 'self'", "manifest-src 'self'", "worker-src 'self'", "base-uri 'none'",
                 "form-action 'self'", "frame-ancestors 'none'",
             ]));
         }

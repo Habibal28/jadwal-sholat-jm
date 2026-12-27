@@ -13,7 +13,9 @@
 | D7. Alquran | Selesai di branch `rilis-1.1-alquran` | `tests/Feature/QuranDataTest.php`, `QuranHalamanTest.php` |
 | QA 1.1 | Selesai, dengan catatan | `docs/laporan-qa-rilis-1.1.md` |
 | Release 1.1 | **Ditahan** | Menunggu jawaban LPMQ. Paket unggah belum dibuat |
-| D8. PWA | Belum mulai | |
+| D8. PWA | Selesai di branch `rilis-1.2-pwa` | uji `pwa:` di `tests/browser/uji.mjs` |
+| QA 1.2 | Selesai, kecuali HP asli | `docs/laporan-qa-rilis-1.2.md` |
+| Release 1.2 | **Ditahan** | Memuat 1.1, jadi menunggu LPMQ. Paket unggah belum dibuat |
 
 ## Hal terbuka
 
@@ -26,6 +28,10 @@
 
 ## Keputusan teknis
 
+- **Service worker ditulis sendiri**, tanpa Workbox. Disajikan Laravel di `/sw.js`, supaya versinya ikut berubah saat aset atau saklar terjemahan berubah.
+- **Branch 1.2 dibuat dari 1.1**, karena P2 menyimpan surah. Kalau 1.1 lama tertahan, mode offline untuk jadwal saja bisa dipisah ke 1.0.
+- **`PWA=false` ditambahkan** sebagai saklar darurat. Menghapus `/sw.js` dari server tidak mencabutnya dari HP pengunjung.
+- **Uji browser lain memblokir service worker**, karena permintaan yang lewat sana tidak bisa dicegat Playwright.
 - **Sumber Alquran diganti atas persetujuan pemilik**, 28 Desember 2026: teks Arab `kemenag` dari risan/quran-json, terjemahan `indonesian_affairs` v1.0.1 dari QuranEnc.
 - **Sumber dikunci SHA-256** di `config/quran.php`, salinan mentahnya di `tests/sumber-quran`. Impor berhenti kalau isinya berubah.
 - **Nama surah dari equran.id**, bukan dari gambar desain. Daftar di desain berasal dari paket usang, memakai ejaan Inggris, dan ada salah ketiknya.

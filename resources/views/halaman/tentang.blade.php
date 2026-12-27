@@ -13,6 +13,9 @@
 <p>Nama surah dan artinya diambil dari <a href="https://equran.id">equran.id</a>. Huruf Arab memakai Scheherazade New dari SIL.</p>
 <h2>Pengingat</h2>
 <p>Tombol "Ingatkan saya" mengunduh berkas kalender berisi lima waktu salat untuk 30 hari. Buka berkas itu dengan aplikasi kalender di perangkat. Unduh lagi setelah 30 hari.</p>
+<h2>Pasang di layar utama dan mode offline</h2>
+<p>Di Chrome Android, buka menu lalu pilih "Instal aplikasi" atau "Tambahkan ke layar utama". Di iPhone, buka dengan Safari, ketuk Bagikan, lalu "Tambah ke Layar Utama".</p>
+<p>Tanpa internet, yang bisa dibuka adalah jadwal kota terakhir dan surah yang pernah dibuka. Buka sekali saat ada internet supaya tersimpan.</p>
 <h2>Yang disimpan di perangkat</h2>
 <p>Kota yang terakhir dipilih, ayat yang ditandai, ukuran huruf Arab, dan pilihan menampilkan arti. Semuanya hanya ada di perangkat ini dan tidak dikirim ke mana pun.</p>
 <h2>Melaporkan kesalahan</h2>

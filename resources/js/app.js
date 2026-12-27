@@ -2,10 +2,15 @@ import Alpine from '@alpinejs/csp';
 import { hitung, panjang, pendek, pesanWhatsApp, tanggalWib, besokDari, titik, LETAK } from './waktu.js';
 
 import './quran-halaman.js';
+import { berkasKota, daftarkan, simpanLuring } from './luring.js';
 
 const awal = JSON.parse(document.getElementById('awal')?.textContent ?? '{}');
 const simpanKota = (slug) => { try { localStorage.setItem('kota', slug); } catch { /* tidak diingat, halaman tetap jalan */ } };
 if (awal.kota && !awal.ingat) simpanKota(awal.kota);
+
+daftarkan();
+if (awal.hari && !awal.ingat) simpanLuring(berkasKota(awal.kota, tanggalWib(Date.now())));
+else simpanLuring([location.pathname, ...(awal.hari ? berkasKota(awal.kota, tanggalWib(Date.now())) : [])]);
 
 class TidakAda extends Error {}
 
@@ -130,6 +135,7 @@ Alpine.data('jadwal', () => ({
         this.tujuan = null;
         this.slug = slug;
         this.nama = nama;
+        simpanLuring(berkasKota(slug, tanggal));
         if (catat) history.pushState(null, '', awal.dasar + slug);
         simpanKota(slug);
         document.title = `Jadwal Salat ${nama} Hari Ini`;

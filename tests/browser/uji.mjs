@@ -1,7 +1,8 @@
 // Uji di Chrome dengan jam dibekukan. Jalankan `php artisan serve --port=8123` dulu, lalu `npm run test:browser`.
 import { chromium } from 'playwright-core';
 import assert from 'node:assert/strict';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
+import http from 'node:http';
 
 const URL_DASAR = process.env.URL_UJI ?? 'http://localhost:8123';
 const GAMBAR = process.env.GAMBAR; // folder tangkapan layar, opsional
@@ -12,7 +13,7 @@ const LAPTOP = { width: 1280, height: 800 };
 let gagal = 0;
 
 async function uji(nama, { wib, layar = HP, ...opsi }, isi) {
-    const konteks = await browser.newContext({ baseURL: URL_DASAR, viewport: layar, timezoneId: 'Asia/Jakarta', ...opsi });
+    const konteks = await browser.newContext({ baseURL: URL_DASAR, viewport: layar, timezoneId: 'Asia/Jakarta', serviceWorkers: 'block', ...opsi });
     const hal = await konteks.newPage();
     const galat = [];
     hal.on('pageerror', (e) => galat.push(e.message));
@@ -251,9 +252,130 @@ tambah('alquran: font Arab dari situs sendiri terpakai', {}, async (hal) => {
     await hal.goto('/quran/1');
     if (GAMBAR) await hal.screenshot({ path: `${GAMBAR}/fatihah-hp.png`, fullPage: true });
 });
+/** Perantara ke server uji yang bisa diputus, supaya service worker mengalami jaringan mati sungguhan. */
+async function perantara() {
+    const tuju = new URL(URL_DASAR);
+    const keadaan = { putus: false, macet: false, rilis: '', mati: false };
+    const server = http.createServer((minta, jawab) => {
+        if (keadaan.putus) return minta.socket.destroy();
+        if (keadaan.macet) return;
+        const terus = http.request({ host: tuju.hostname, port: tuju.port, path: minta.url, method: minta.method, headers: { ...minta.headers, 'accept-encoding': 'identity' } }, (r) => {
+            const potong = [];
+            r.on('data', (d) => potong.push(d)).on('end', () => {
+                let isi = Buffer.concat(potong);
+                if (minta.url === '/sw.js' && keadaan.rilis) isi = Buffer.from(String(isi).replace(/VERSI = '\w+'/, `VERSI = '${keadaan.rilis}'`));
+                if (minta.url === '/sw.js' && keadaan.mati) isi = readFileSync('resources/js/sw-mati.js'); // yang disajikan saat PWA=false
+                const kepala = { ...r.headers, 'content-length': isi.length };
+                delete kepala['transfer-encoding'];
+                jawab.writeHead(r.statusCode, kepala).end(isi);
+            });
+        });
+        terus.on('error', () => jawab.destroy());
+        minta.pipe(terus);
+    });
+    await new Promise((ok) => server.listen(0, 'localhost', ok));
+    return { keadaan, url: `http://localhost:${server.address().port}`, tutup: () => { server.closeAllConnections(); server.close(); } };
+}
+/** waitForFunction menganggap janji (Promise) sebagai benar, jadi keadaan yang asinkron ditunggu di sini. */
+async function sampai(hal, fungsi, argumen, pesan) {
+    const batas = performance.now() + 15000;
+    while (!(await hal.evaluate(fungsi, argumen))) {
+        if (performance.now() > batas) throw new Error(`tidak tercapai: ${pesan}`);
+        await new Promise((ok) => setTimeout(ok, 100));
+    }
+}
+const tersimpan = (hal, alamat) => sampai(hal, async (a) => {
+    if (!navigator.serviceWorker.controller) return false;
+    for (const u of a) if (!(await caches.match(u, { ignoreVary: true }))) return false;
+    return true;
+}, alamat, `tersimpan ${alamat}`);
+const pwa = (nama, opsi, isi) => tambah(`pwa: ${nama}`, { ...opsi, serviceWorkers: 'allow' }, async (hal, k) => {
+    const p = await perantara();
+    try { await isi(hal, p, k); } finally { p.tutup(); }
+});
+pwa('jadwal kota terakhir tetap benar 40 hari kemudian tanpa jaringan', { wib: '2026-12-28T16:00:00' }, async (hal, p) => {
+    await hal.goto(p.url + '/jadwal/kota-surabaya');
+    await tersimpan(hal, ['/', '/luring', '/jadwal/kota-surabaya']);
+    await hal.getByRole('link', { name: /Ganti kota/ }).click();
+    await hal.getByRole('link', { name: 'Kota Malang' }).click();
+    await hal.waitForFunction(() => document.title.includes('Malang'));
+    await tersimpan(hal, ['/jadwal/kota-malang', '/data/jadwal/kota-malang/2027.json']);
+    const benar = await hal.evaluate(async () => (await (await fetch('/data/jadwal/kota-malang/2027.json')).json()).jadwal['2027-02-06'][6].replace(':', '.'));
+    p.keadaan.putus = true;
+    await hal.clock.setSystemTime(new Date('2027-02-06T16:00:00+07:00'));
+    await hal.goto(p.url + '/');
+    await hal.waitForURL('**/jadwal/kota-malang');
+    await tunggu(hal, 'Magrib');
+    assert.equal(await hal.locator('p[x-text=jam]').textContent(), benar);
+    assert.match(await hal.locator('[x-text=tanggalPendek]').innerText(), /Sabtu, 6 Feb 2027/);
+    assert.equal(await suasana(hal), 'sore');
+});
+pwa('surah yang pernah dibuka bisa dibaca, yang belum memberi pesan', {}, async (hal, p) => {
+    await hal.goto(p.url + '/quran/67');
+    await tersimpan(hal, ['/quran', '/quran/67']);
+    const arab = await hal.locator('#ayat-3 .arab').textContent();
+    p.keadaan.putus = true;
+    await hal.goto(p.url + '/quran/67#ayat-3');
+    const muat = await hal.reload();
+    assert.equal(muat.fromServiceWorker(), true);
+    assert.equal(await hal.locator('#ayat-3 .arab').textContent(), arab);
+    assert.equal(await hal.evaluate(async () => { await document.fonts.ready; return [...document.fonts].some((f) => f.family.includes('Scheherazade') && f.status === 'loaded'); }), true);
+    await hal.goto(p.url + '/quran');
+    assert.equal(await hal.locator('.surah').count(), 114);
+    await hal.goto(p.url + '/quran/36');
+    await hal.getByRole('heading', { name: 'Sedang offline' }).waitFor();
+    if (GAMBAR) await hal.screenshot({ path: `${GAMBAR}/luring.png` });
+});
+pwa('jaringan hidup selalu didahulukan, 404 tidak disimpan', {}, async (hal, p) => {
+    await hal.goto(p.url + '/quran/112');
+    await tersimpan(hal, ['/quran/112']);
+    await hal.evaluate(async () => {
+        const nama = (await caches.keys())[0];
+        await (await caches.open(nama)).put('/quran/112', new Response('<h1>LAMA</h1>', { headers: { 'Content-Type': 'text/html' } }));
+    });
+    await hal.reload();
+    await hal.getByRole('heading', { name: 'Al-Ikhlas' }).waitFor();
+    assert.equal((await hal.goto(p.url + '/quran/115')).status(), 404);
+    assert.equal(await hal.evaluate(async () => !!(await caches.match('/quran/115'))), false);
+});
+pwa('jaringan macet: simpanan tampil setelah 5 detik', {}, async (hal, p) => {
+    await hal.goto(p.url + '/quran/112');
+    await tersimpan(hal, ['/quran/112']);
+    p.keadaan.macet = true;
+    const mulai = Date.now();
+    await hal.goto(p.url + '/quran/112');
+    assert.ok(Date.now() - mulai < 9000);
+    await hal.getByRole('heading', { name: 'Al-Ikhlas' }).waitFor();
+});
+pwa('rilis baru menghapus simpanan lama, surah yang pernah dibuka tetap ada', {}, async (hal, p) => {
+    await hal.goto(p.url + '/quran/112');
+    await tersimpan(hal, ['/quran/112']);
+    p.keadaan.rilis = 'rilisbaru123';
+    await hal.evaluate(async () => (await navigator.serviceWorker.ready).update());
+    await sampai(hal, async () => { const n = await caches.keys(); return n.length === 1 && n[0] === 'salat-rilisbaru123'; }, null, 'simpanan lama terhapus');
+    p.keadaan.putus = true;
+    await hal.goto(p.url + '/quran/112');
+    await hal.getByRole('heading', { name: 'Al-Ikhlas' }).waitFor();
+});
+pwa('saklar darurat mencabut service worker dan simpanannya', {}, async (hal, p) => {
+    await hal.goto(p.url + '/quran/112');
+    await tersimpan(hal, ['/quran/112']);
+    p.keadaan.mati = true;
+    await hal.evaluate(async () => { await (await navigator.serviceWorker.ready).update(); });
+    await sampai(hal, async () => (await caches.keys()).length === 0 && !(await navigator.serviceWorker.getRegistration()), null, 'service worker tercabut');
+});
+pwa('Chrome menganggap web bisa dipasang', {}, async (hal, p, k) => {
+    await hal.goto(p.url + '/');
+    await tersimpan(hal, ['/luring']);
+    const cdp = await k.newCDPSession(hal);
+    const { errors } = await cdp.send('Page.getAppManifest');
+    assert.deepEqual(errors, []);
+    const { installabilityErrors } = await cdp.send('Page.getInstallabilityErrors');
+    assert.deepEqual(installabilityErrors.filter((x) => x.errorId !== 'in-incognito'), []); // konteks uji selalu penyamaran
+});
 for (const lebar of [360, 390, 600, 768, 1024, 1280, 1920]) {
     tambah(`tanpa geser samping di ${lebar} px`, { wib: '2026-12-28T16:37:00', layar: { width: lebar, height: 800 } }, async (hal) => {
-        for (const url of ['/jadwal/kabupaten-probolinggo', '/imsakiyah/kabupaten-probolinggo', '/tentang', '/tidak-ada', '/quran', '/quran/2', '/quran/77']) {
+        for (const url of ['/jadwal/kabupaten-probolinggo', '/imsakiyah/kabupaten-probolinggo', '/tentang', '/tidak-ada', '/quran', '/quran/2', '/quran/77', '/luring']) {
             await hal.goto(url);
             const lebih = await hal.evaluate(() => document.documentElement.scrollWidth - innerWidth);
             assert.ok(lebih <= 0, `${url} lebih ${lebih} px`);

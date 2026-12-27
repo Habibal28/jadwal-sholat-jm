@@ -51,6 +51,10 @@ Folder `storage` dan `bootstrap/cache` harus bisa ditulis (izin 755 atau 775).
 
 Untuk mematikannya, tulis `QURAN_TERJEMAHAN=false` di `.env` server, lalu jalankan `php artisan optimize` lagi.
 
+## Mode offline
+
+Hanya aktif lewat HTTPS. Kalau bermasalah, tulis `PWA=false` di `.env`, lalu `php artisan optimize`. Mode offline akan tercabut saat pengunjung membuka situs lagi. Jangan sekadar menghapus berkasnya.
+
 ## Memperbarui
 
 Setiap kali unggah ulang, jalankan `php artisan optimize` lagi. Setelah sidang isbat: ubah `config/ramadan.php`, jalankan `php artisan imsakiyah:pdf`, unggah `config/ramadan.php` dan `public/pdf`, lalu `php artisan optimize`.
