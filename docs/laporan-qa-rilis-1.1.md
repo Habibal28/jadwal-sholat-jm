@@ -13,7 +13,7 @@
 | `npm run test:browser`, versi produksi | 38 lulus |
 | JavaScript / CSS, gzip | 27,1 KB / 7,0 KB (batas 35 / 20) |
 | `composer audit`, `npm audit` | Tanpa temuan |
-| Lighthouse HP, `/quran/67` dan `/quran/2` | Performance 100, Accessibility 100, SEO 100 |
+| Lighthouse HP, `/quran/67` dan `/quran/2` | Performance 100 dan 99, Accessibility 100, SEO 100 |
 | Lighthouse HP, `/quran` | Performance 99, **Accessibility 96**, SEO 100 |
 
 Nilai 96 belum memenuhi batas PRD (100). Pada tinggi layar simulasi, satu baris surah kebetulan setengah tertutup menu bawah. Pada layar 390 x 844 nilainya 100. Baris itu tetap bisa digulir, dan fokus keyboard tidak tertutup (ada ujinya).
