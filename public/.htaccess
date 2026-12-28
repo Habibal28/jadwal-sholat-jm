@@ -6,11 +6,11 @@
     RewriteEngine On
 
     # Pindah ke HTTPS. Ada di sini karena letak folder public membuat pengaturan panel bisa terlewat.
-    # Alamat .well-known dikecualikan untuk pembaruan sertifikat Let's Encrypt.
+    # Alamat .well-known dibiarkan apa adanya untuk pembaruan sertifikat Let's Encrypt.
+    RewriteRule ^\.well-known/ - [L]
     RewriteCond %{HTTP_HOST} ^salat\.jatimmandiri\.id$ [NC]
     RewriteCond %{HTTPS} !=on
     RewriteCond %{HTTP:X-Forwarded-Proto} !https
-    RewriteCond %{REQUEST_URI} !^/\.well-known/
     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
     # Handle Authorization Header
