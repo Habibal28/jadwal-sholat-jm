@@ -1,6 +1,6 @@
 # Panduan deploy
 
-Untuk shared hosting (cPanel) dengan PHP 8.3. Server tidak perlu Node, database, Redis, atau cron.
+Untuk shared hosting (cPanel) dengan PHP 8.3. Kalau memakai VPS dengan CyberPanel, ikuti `docs/DEPLOY-CYBERPANEL.md`. Server tidak perlu Node, database, Redis, atau cron.
 
 ## 1. Bangun di komputer
 
