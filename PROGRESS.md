@@ -25,14 +25,15 @@
 1. **Tanyakan ke LPMQ sebelum 1.1 tayang:** apakah situs web wajib bertanda tashih, dan bolehkah terjemahan Kemenag dipakai di situs beriklan. Daftar pertanyaan ada di `reports/Sumber data Alquran pengganti.md`.
 2. Subdomain: `salat.jatimmandiri.id` (dari pemilik, 28 Desember 2026). Hosting dan PHP 8.3 belum dipastikan.
 3. `KONTAK_EMAIL` kosong. Halaman Tentang sementara mengarahkan laporan ke situs Jatim Mandiri.
-4. Dua tanda di teks Arab (U+06D5 dan U+06D4) perlu dibandingkan dengan mushaf cetak. Lihat `docs/laporan-perbandingan-tanzil.md`.
+4. Dua tanda di teks Arab (U+06D5 dan U+06D4) sudah tampil benar dengan font LPMQ. Pencocokan 1:7, 2:141, dan 2:255 dengan mushaf cetak tetap disarankan. Lihat `docs/laporan-perbandingan-tanzil.md`.
 5. Ketentuan equran.id tidak mengatur penyimpanan lokal. Dari sana hanya diambil nama surah dan artinya.
 6. `STATISTIK_SANDI` perlu diisi pemilik di `.env` server.
 
-7. **Uji `pwa:` tidak stabil di komputer ini** saat memori menipis (sisa 2,2 GB): gagal bergantian di `tersimpan ...`, batas 15 detik. Tiap uji pernah lulus, tetapi belum ada satu putaran penuh tanpa gagal setelah perbaikan `/statistik` di service worker. Ulangi saat komputer longgar.
+7. **Uji `pwa:` tidak stabil di komputer ini** saat memori menipis (sisa 2,2 GB): gagal bergantian di `tersimpan ...`, batas 15 detik. Tiap uji pernah lulus, dan pada 28 Desember 2026 satu putaran penuh (50 uji) lulus. Ulangi saat komputer longgar.
 
 ## Keputusan teknis
 
+- **Font Arab diganti ke LPMQ Isep Misbah** atas persetujuan pemilik, 28 Desember 2026. Scheherazade New di design system menampilkan tanda di 93 ayat mirip huruf ha. Asal, hash, dan dasar pemakaian ada di `resources/fonts/ASAL.md`.
 - **Widget WordPress berupa plugin**, bukan iframe, karena situs salat menolak iframe. WordPress menyimpan data 40 hari supaya tetap jalan saat VPS mati. Setelah sidang isbat, `JSJM_RAMADAN` ikut disesuaikan; ujinya gagal kalau berbeda dengan `config/ramadan.php`.
 - **`public/build` ikut Git**, supaya server cukup `git pull` tanpa Node. Jalankan `npm run build` sebelum commit kalau CSS, JavaScript, atau Blade berubah.
 - **Tampilan 1.3 mengganti sebagian desain tahap 4 atas permintaan pemilik**, 28 Desember 2026. Tambahannya: aksen emas, font judul Marcellus, motif bintang delapan, gunung, dan matahari yang bergerak sesuai jadwal kota. Token tetap di `resources/css/tokens.css`.

@@ -237,13 +237,14 @@ tambah('alquran: fokus keyboard tidak tertutup menu bawah', {}, async (hal) => {
 tambah('alquran: tanpa JavaScript tetap bisa dibaca', { javaScriptEnabled: false }, async (hal) => {
     await hal.goto('/quran');
     await hal.getByRole('link', { name: /Al-Ikhlas/ }).click();
+    await hal.waitForURL('**/quran/112', { waitUntil: 'load' }); // tombol disembunyikan CSS, jadi tunggu CSS-nya selesai
     assert.equal(await hal.locator('.ayat .arab').count(), 4);
     assert.equal(await hal.getByRole('button').count(), 0);
 });
 tambah('alquran: font Arab dari situs sendiri terpakai', {}, async (hal) => {
     await hal.goto('/quran/67');
     await hal.evaluate(() => document.fonts.ready);
-    assert.equal(await hal.evaluate(() => [...document.fonts].some((f) => f.family.includes('Scheherazade') && f.status === 'loaded')), true);
+    assert.equal(await hal.evaluate(() => [...document.fonts].some((f) => f.family.includes('LPMQ') && f.status === 'loaded')), true);
     if (GAMBAR) await hal.screenshot({ path: `${GAMBAR}/baca-hp.png` });
     await hal.getByRole('button', { name: 'Tandai ayat 3', exact: true }).click();
     await hal.goto('/quran');
@@ -385,7 +386,7 @@ pwa('surah yang pernah dibuka bisa dibaca, yang belum memberi pesan', {}, async 
     const muat = await hal.reload();
     assert.equal(muat.fromServiceWorker(), true);
     assert.equal(await hal.locator('#ayat-3 .arab').textContent(), arab);
-    assert.equal(await hal.evaluate(async () => { await document.fonts.ready; return [...document.fonts].some((f) => f.family.includes('Scheherazade') && f.status === 'loaded'); }), true);
+    assert.equal(await hal.evaluate(async () => { await document.fonts.ready; return [...document.fonts].some((f) => f.family.includes('LPMQ') && f.status === 'loaded'); }), true);
     await hal.goto(p.url + '/quran');
     assert.equal(await hal.locator('.surah').count(), 114);
     await hal.goto(p.url + '/quran/36');

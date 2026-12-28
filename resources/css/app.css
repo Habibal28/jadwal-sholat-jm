@@ -16,8 +16,8 @@
 }
 
 @font-face {
-    font-family: 'Scheherazade New';
-    src: url('@fontsource/scheherazade-new/files/scheherazade-new-arabic-400-normal.woff2') format('woff2');
+    font-family: 'LPMQ Isep Misbah';
+    src: url('../fonts/lpmq-isep-misbah.woff2') format('woff2');
     font-weight: 400;
     font-display: swap;
     unicode-range: U+600-6FF, U+750-77F, U+870-8FF, U+FB50-FDFF, U+FE70-FEFF;

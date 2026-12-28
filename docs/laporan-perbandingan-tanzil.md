@@ -21,11 +21,25 @@ Keduanya tampak seperti perbedaan gaya tulis, tapi perlu dipastikan orang yang a
 
 **Batas pemeriksaan ini:** harakat tidak dibandingkan, dan kesalahan pada huruf panjang tidak akan ketahuan. Ini bukan pengganti pentashihan.
 
-## Tanda yang perlu dilihat pemilik
+## Tanda khusus, sudah tampil benar
 
-- **U+06D5** di 93 ayat, misalnya 1:7 dan 2:255. Selalu berdiri sendiri dan diikuti tanda waqaf. Di font Scheherazade New bentuknya mirip huruf ha.
-- **U+06D4** di 29 ayat, semuanya di akhir juz, misalnya 2:141. Tampil sebagai garis pendek.
+Sejak 28 Desember 2026 halaman Alquran memakai font LPMQ Isep Misbah. Sebelumnya Scheherazade New, yang tidak punya bentuk khusus Mushaf Standar Indonesia.
 
-Keduanya tanda dari sumber, bukan huruf ayat. Artinya belum dipastikan. Bandingkan dengan mushaf cetak terbitan Kemenag.
+- **U+06D5** di 93 ayat, misalnya 1:7 dan 2:255. Dulu mirip huruf ha, sekarang tampil seperti angka 5 kecil.
+- **U+06D4** di 29 ayat, semuanya di akhir juz, misalnya 2:141. Dulu garis pendek, sekarang tulisan kecil penanda juz.
+
+Mencocokkan 1:7, 2:141, dan 2:255 dengan mushaf cetak terbitan Kemenag tetap disarankan.
+
+## Perbandingan dengan situs lain, 28 Desember 2026
+
+Spasi dan urutan penyimpanan harakat disamakan dulu. Harakat dan tanda waqaf ikut dibandingkan.
+
+| Situs | Ayat | Sama | Berbeda |
+|---|---|---|---|
+| equran.id | 6.236 | 6.235 | 11:19, letak satu harakat. Teks kita cocok dengan Tanzil |
+| litequran.net (13 surah) | 1.000 | 996 | 2:177, 10:81, 10:82, 11:91: tanda baca atau urutannya |
+| quran.nu.or.id (13 surah) | 1.000 | 966 | 34 ayat, hampir semuanya tanda baca. Huruf berbeda hanya di 10:25 dan 18:31 |
+
+equran.id dan LiteQuran menyebut Kemenag sebagai sumber, jadi kecocokan ini bukan pemeriksaan yang berdiri sendiri.
 
 Mengulang: `node tests/alat/banding-tanzil.cjs tests/sumber-quran/arab.json tanzil.json`

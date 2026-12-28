@@ -11,7 +11,7 @@
 @if(config('quran.terjemahan'))
 <p>Terjemahan diterbitkan Kementerian Agama RI dan diambil dari <a href="https://quranenc.com/en/browse/indonesian_affairs">QuranEnc.com</a>, versi {{ config('quran.versi_arti') }}, tanpa diubah.</p>
 @endif
-<p>Nama surah dan artinya diambil dari <a href="https://equran.id">equran.id</a>. Huruf Arab memakai Scheherazade New dari SIL.</p>
+<p>Nama surah dan artinya diambil dari <a href="https://equran.id">equran.id</a>. Huruf Arab memakai font LPMQ Isep Misbah dari Lajnah Pentashihan Mushaf Al-Qur'an.</p>
 @endif
 <h2>Pengingat</h2>
 <p>Tombol "Ingatkan saya" mengunduh berkas kalender berisi lima waktu salat untuk 30 hari. Buka berkas itu dengan aplikasi kalender di perangkat. Unduh lagi setelah 30 hari.</p>
