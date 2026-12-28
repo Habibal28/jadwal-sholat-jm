@@ -71,6 +71,8 @@ OpenLiteSpeed membaca `.htaccess` hanya saat dinyalakan, jadi ulangi perintah in
 |---|---|
 | Halaman utama jalan, yang lain 404 | `autoLoadHtaccess` belum 1, atau OpenLiteSpeed belum dinyalakan ulang |
 | Galat 500 | Pemilik folder salah. Lihat `aplikasi/storage/logs` |
+| `/.env` bisa dibuka | `docRoot` belum ke folder `public`. Betulkan, lalu ganti semua rahasia di `.env` |
+| `/statistik` terbuka tanpa kata sandi | `.env` disalin dari `.env.example`. Pakai `.env.server.example` |
 | Masih halaman bawaan CyberPanel | `docRoot` belum tersimpan |
 
 OpenLiteSpeed mengabaikan arahan `Header` di `.htaccess`, jadi masa simpan gambar dan skrip memakai bawaan server. Situs tetap berfungsi.

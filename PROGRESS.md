@@ -17,7 +17,7 @@
 | QA 1.2 | Selesai, kecuali HP asli | `docs/laporan-qa-rilis-1.2.md` |
 | Release 1.2 | **Ditahan** | Memuat 1.1, jadi menunggu LPMQ. Paket unggah belum dibuat |
 | Rilis 1.3: tampilan baru dan statistik | Selesai di branch `rilis-1.3-tampilan` | `docs/laporan-qa-rilis-1.3.md`, gambar di `docs/desain/1.3/` |
-| Release 1.3 | **Menunggu pemilik** | `rilis/rilis-1.3.zip`, Alquran disembunyikan. Alamat `salat.jatimmandiri.id`. Menunggu hosting dan persetujuan tayang |
+| Release 1.3 | **Tayang 28 Desember 2026**, dipasang pemilik | `rilis/rilis-1.3.zip`, Alquran disembunyikan. Alamat `salat.jatimmandiri.id`. Di server, Alquran masih perlu ditutup dan `resources/js/sw.js` perlu diperbarui |
 
 ## Hal terbuka
 
@@ -27,6 +27,8 @@
 4. Dua tanda di teks Arab (U+06D5 dan U+06D4) perlu dibandingkan dengan mushaf cetak. Lihat `docs/laporan-perbandingan-tanzil.md`.
 5. Ketentuan equran.id tidak mengatur penyimpanan lokal. Dari sana hanya diambil nama surah dan artinya.
 6. `STATISTIK_SANDI` perlu diisi pemilik di `.env` server.
+
+7. **Uji `pwa:` tidak stabil di komputer ini** saat memori menipis (sisa 2,2 GB): gagal bergantian di `tersimpan ...`, batas 15 detik. Tiap uji pernah lulus, tetapi belum ada satu putaran penuh tanpa gagal setelah perbaikan `/statistik` di service worker. Ulangi saat komputer longgar.
 
 ## Keputusan teknis
 

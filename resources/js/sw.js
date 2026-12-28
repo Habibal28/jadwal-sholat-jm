@@ -70,6 +70,7 @@ async function jaringanDulu(e, cadangan) {
 self.addEventListener('fetch', (e) => {
     const url = new URL(e.request.url);
     if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
+    if (url.pathname === '/statistik') return; // kalau dicegat, jendela kata sandi browser tidak muncul
     if (ASET.includes(url.pathname)) {
         e.respondWith(caches.match(url.pathname, COCOK).then((j) => j ?? fetch(e.request)));
     } else if (halamanAtauData(url.pathname)) {
