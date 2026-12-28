@@ -6,7 +6,8 @@
         "build": "vite build",
         "dev": "vite",
         "test": "node --test tests/js/*.test.js",
-        "test:browser": "node tests/browser/uji.mjs"
+        "test:browser": "node tests/browser/uji.mjs",
+        "test:wordpress": "node tests/wordpress/tampil.mjs"
     },
     "devDependencies": {
         "@alpinejs/csp": "^3.17.6",

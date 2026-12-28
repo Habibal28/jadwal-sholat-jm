@@ -17,7 +17,8 @@
 | QA 1.2 | Selesai, kecuali HP asli | `docs/laporan-qa-rilis-1.2.md` |
 | Release 1.2 | **Ditahan** | Memuat 1.1, jadi menunggu LPMQ. Paket unggah belum dibuat |
 | Rilis 1.3: tampilan baru dan statistik | Selesai di branch `rilis-1.3-tampilan` | `docs/laporan-qa-rilis-1.3.md`, gambar di `docs/desain/1.3/` |
-| Release 1.3 | **Tayang 28 Desember 2026**, dipasang pemilik | `rilis/rilis-1.3.zip`, Alquran disembunyikan. Alamat `salat.jatimmandiri.id`. Di server, Alquran masih perlu ditutup dan `resources/js/sw.js` perlu diperbarui |
+| Release 1.3 | **Tayang 28 Desember 2026**, dipasang pemilik | `rilis/rilis-1.3.zip`, Alquran disembunyikan. Alamat `salat.jatimmandiri.id`. Alquran tertutup, server memakai `git pull` |
+| Plugin WordPress 1.0.0 | Selesai, belum dipasang | `wordpress/jadwal-salat-jm`, `tests/wordpress/`, zip di `rilis/`. Belum dicoba di WordPress sungguhan |
 
 ## Hal terbuka
 
@@ -32,6 +33,7 @@
 
 ## Keputusan teknis
 
+- **Widget WordPress berupa plugin**, bukan iframe, karena situs salat menolak iframe. WordPress menyimpan data 40 hari supaya tetap jalan saat VPS mati. Setelah sidang isbat, `JSJM_RAMADAN` ikut disesuaikan; ujinya gagal kalau berbeda dengan `config/ramadan.php`.
 - **`public/build` ikut Git**, supaya server cukup `git pull` tanpa Node. Jalankan `npm run build` sebelum commit kalau CSS, JavaScript, atau Blade berubah.
 - **Tampilan 1.3 mengganti sebagian desain tahap 4 atas permintaan pemilik**, 28 Desember 2026. Tambahannya: aksen emas, font judul Marcellus, motif bintang delapan, gunung, dan matahari yang bergerak sesuai jadwal kota. Token tetap di `resources/css/tokens.css`.
 - **Statistik dibuat sendiri**, bukan Google Analytics. Pihak ketiga dilarang di proyek ini, dan alat umum tidak bisa membedakan ayat yang dibaca dari yang digulir.

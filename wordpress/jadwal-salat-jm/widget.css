@@ -1,0 +1,22 @@
+.jms{--navy:#10183A;--emas:#D9B65F;--emas-muda:#F6E3B0;box-sizing:border-box;width:100%;border-radius:12px;overflow:hidden;background:var(--navy);color:#fff;font-size:13px;line-height:1.35;text-align:left}
+.jms *{box-sizing:border-box}
+.jms .jms-langit{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:10px 12px 14px;color:var(--tinta);background:linear-gradient(180deg,var(--l1),var(--l2) 42%,var(--l3) 72%,var(--l4))}
+.jms-kiri{position:relative;z-index:1;white-space:nowrap}
+.jms .jms-kiri p{margin:0}
+.jms .jms-nama{font-size:12px}
+.jms .jms-berikut{font-size:20px;font-weight:600;line-height:1.25}
+.jms .jms-sisa{font-size:12px}
+.jms select{appearance:none;position:relative;z-index:1;flex:0 1 auto;min-width:0;max-width:52%;min-height:32px;margin:0;padding:4px 26px 4px 11px;border:0;border-radius:18px;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23F6E3B0' stroke-width='1.6'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--emas-muda);font:inherit;font-size:12px;line-height:1.4;text-overflow:ellipsis;cursor:pointer}
+.jms select:focus-visible,.jms a:focus-visible{outline:2px solid var(--emas);outline-offset:2px}
+.jms-gambar{position:absolute;inset:0;width:100%;height:100%;display:block}
+.jms ul.jms-daftar{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin:0!important;padding:6px 6px 0!important;list-style:none}
+.jms ul.jms-daftar li{display:flex;flex-direction:column;align-items:center;margin:0!important;padding:4px 0!important;border:0;border-radius:8px;color:#fff;font-size:12px;font-variant-numeric:tabular-nums}
+.jms ul.jms-daftar li span+span{font-size:14px;font-weight:600}
+.jms ul.jms-daftar li.lewat{color:#A9B0CC}
+.jms ul.jms-daftar li.berikut{background:var(--emas);color:var(--navy)}
+.jms-kaki{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 12px}
+.jms-tanggal,.jms a.jms-tombol{white-space:nowrap}
+.jms-tanggal{color:#A9B0CC;font-size:11px}
+.jms a.jms-tombol{padding:8px 0;color:var(--emas-muda);font-size:12px;font-weight:600;text-decoration:underline!important;text-underline-offset:3px}
+.jms a.jms-tombol:hover{color:#fff}
+.jms a.jms-polos{display:block;padding:14px 12px;text-align:center}
