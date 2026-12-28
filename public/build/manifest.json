@@ -1,0 +1,44 @@
+{
+  "node_modules/@fontsource-variable/albert-sans/files/albert-sans-latin-wght-normal.woff2": {
+    "file": "assets/albert-sans-latin-wght-normal-B9M6Mk2P.woff2",
+    "src": "node_modules/@fontsource-variable/albert-sans/files/albert-sans-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource/marcellus/files/marcellus-latin-400-normal.woff2": {
+    "file": "assets/marcellus-latin-400-normal-D3-Blw1c.woff2",
+    "src": "node_modules/@fontsource/marcellus/files/marcellus-latin-400-normal.woff2"
+  },
+  "node_modules/@fontsource/scheherazade-new/files/scheherazade-new-arabic-400-normal.woff2": {
+    "file": "assets/scheherazade-new-arabic-400-normal-Bj6S2cp8.woff2",
+    "src": "node_modules/@fontsource/scheherazade-new/files/scheherazade-new-arabic-400-normal.woff2"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-BE7_a9NZ.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "assets": [
+      "assets/motif-BMy5koxt.svg",
+      "assets/medali-BCbTSRO9.svg",
+      "assets/albert-sans-latin-wght-normal-B9M6Mk2P.woff2",
+      "assets/marcellus-latin-400-normal-D3-Blw1c.woff2",
+      "assets/scheherazade-new-arabic-400-normal-Bj6S2cp8.woff2"
+    ]
+  },
+  "resources/gambar/medali.svg": {
+    "file": "assets/medali-BCbTSRO9.svg",
+    "src": "resources/gambar/medali.svg"
+  },
+  "resources/gambar/motif.svg": {
+    "file": "assets/motif-BMy5koxt.svg",
+    "src": "resources/gambar/motif.svg"
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-CSWIQu_u.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}

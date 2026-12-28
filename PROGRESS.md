@@ -32,6 +32,7 @@
 
 ## Keputusan teknis
 
+- **`public/build` ikut Git**, supaya server cukup `git pull` tanpa Node. Jalankan `npm run build` sebelum commit kalau CSS, JavaScript, atau Blade berubah.
 - **Tampilan 1.3 mengganti sebagian desain tahap 4 atas permintaan pemilik**, 28 Desember 2026. Tambahannya: aksen emas, font judul Marcellus, motif bintang delapan, gunung, dan matahari yang bergerak sesuai jadwal kota. Token tetap di `resources/css/tokens.css`.
 - **Statistik dibuat sendiri**, bukan Google Analytics. Pihak ketiga dilarang di proyek ini, dan alat umum tidak bisa membedakan ayat yang dibaca dari yang digulir.
 - **Data statistik berupa berkas harian** di `storage/app/statistik`, karena proyek ini tanpa database.

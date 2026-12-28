@@ -13,3 +13,4 @@ CHANGELOG.md export-ignore
 # Berkas Alquran tidak boleh berubah satu byte pun, termasuk akhir barisnya.
 /tests/sumber-quran/** -text
 /resources/data/quran/** -text
+/public/build/** -text
