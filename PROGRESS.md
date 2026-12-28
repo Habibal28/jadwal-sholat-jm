@@ -18,7 +18,7 @@
 | Release 1.2 | **Ditahan** | Memuat 1.1, jadi menunggu LPMQ. Paket unggah belum dibuat |
 | Rilis 1.3: tampilan baru dan statistik | Selesai di branch `rilis-1.3-tampilan` | `docs/laporan-qa-rilis-1.3.md`, gambar di `docs/desain/1.3/` |
 | Release 1.3 | **Tayang 28 Desember 2026**, dipasang pemilik | `rilis/rilis-1.3.zip`, Alquran disembunyikan. Alamat `salat.jatimmandiri.id`. Alquran tertutup, server memakai `git pull` |
-| Plugin WordPress 1.0.0 | Selesai, belum dipasang | `wordpress/jadwal-salat-jm`, `tests/wordpress/`, zip di `rilis/`. Belum dicoba di WordPress sungguhan |
+| Plugin WordPress 1.0.0 | Terpasang di jatimmandiri.id, 28 Desember 2026 | `wordpress/jadwal-salat-jm`, `tests/wordpress/`. Widget di Top Sidebar Beranda, di bawah logo, kota awal Surabaya. Diperiksa di beranda asli lewat Chrome ukuran laptop dan HP; HP asli belum |
 
 ## Hal terbuka
 
